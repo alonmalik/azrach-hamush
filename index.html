@@ -32,7 +32,7 @@
 <!-- פונט ציר צר, מאוחסן באתר (רישיון OFL, fonts/OFL.txt) -->
 <link rel="preload" href="fonts/tzir-narrow-black.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/tzir-narrow-medium.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="images/m-highlight.webp" as="image" fetchpriority="high">
+<link rel="preload" href="images/lane-1.webp" as="image" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,7 +45,7 @@
       "url": "https://armed.co.il/",
       "image": "https://armed.co.il/images/og-share.jpg",
       "jobTitle": "יוצר תוכן",
-      "sameAs": ["https://www.instagram.com/alonmalik_", "https://www.youtube.com/@Alon_Malik", "https://x.com/malikalon7"]
+      "sameAs": ["https://x.com/malikalon7"]
     },
     {
       "@type": "WebSite",
@@ -58,7 +58,8 @@
     {
       "@type": "CreativeWorkSeries",
       "name": "אזרח חמוש",
-      "url": "https://www.youtube.com/@Alon_Malik",
+      "url": "https://www.youtube.com/@armed_il",
+      "sameAs": ["https://www.youtube.com/@armed_il", "https://www.instagram.com/armed.israeli/", "https://www.facebook.com/profile.php?id=61596516705065"],
       "inLanguage": "he",
       "author": {"@id": "https://armed.co.il/#alon"}
     }
@@ -70,616 +71,664 @@
   // ריק = אין טעינה ואין מעקב.
   window.GOATCOUNTER_CODE = "amalik";
 </script>
+<script>document.documentElement.classList.add("js")</script>
 <style>
-  @font-face{font-family:"Tzir Narrow";src:url(fonts/tzir-narrow-medium.woff) format("woff");font-weight:400 600;font-display:swap}
-  @font-face{font-family:"Tzir Narrow";src:url(fonts/tzir-narrow-bold.woff) format("woff");font-weight:700 800;font-display:swap}
-  @font-face{font-family:"Tzir Narrow";src:url(fonts/tzir-narrow-black.woff) format("woff");font-weight:900;font-display:swap}
+@font-face{font-family:"Tzir Narrow";src:url("fonts/tzir-narrow-black.woff") format("woff");font-weight:900;font-display:swap}
+@font-face{font-family:"Tzir Narrow";src:url("fonts/tzir-narrow-bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Tzir Narrow";src:url("fonts/tzir-narrow-medium.woff") format("woff");font-weight:500;font-display:swap}
+:root{--or:#FF7A1A;--white:#FFFFFF;--grey:#B2B4BA;--bg:#0D0E10;--plate:#16171A;--rule:rgba(255,255,255,.08);
+  --ease-out:cubic-bezier(0.23,1,0.32,1);--font:"Tzir Narrow","Roboto Condensed","Arial Narrow",sans-serif;
+  --pad:clamp(16px,3.4vw,56px);--hdr:72px;--max:1440px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--white);font-family:var(--font);font-weight:500;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hdr) + 12px);scrollbar-color:rgba(255,255,255,.24) var(--bg)}
+body{direction:rtl;text-align:right;overflow-x:clip;position:relative;isolation:isolate;
+  background:radial-gradient(120% 80% at 50% 30%,transparent 45%,rgba(0,0,0,.55) 100%) fixed,var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 38%,#000 0%,rgba(0,0,0,.35) 55%,transparent 85%);mask-image:radial-gradient(ellipse 60% 55% at 50% 38%,#000 0%,rgba(0,0,0,.35) 55%,transparent 85%)}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;background:url("images/grain.png") 0 0/180px 180px}
+::selection{background:var(--or);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+.skip{position:fixed;top:8px;right:8px;z-index:100;display:inline-flex;align-items:center;min-height:44px;background:var(--or);color:var(--bg);font-weight:700;padding:0 16px;transform:translateY(-200%)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+p{text-wrap:pretty}
+main:focus{outline:0}
+.skip:focus{transform:none}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+ul,ol{list-style:none}
+img{display:block;max-width:100%}
+.or{color:var(--or)}
 
-  :root{
-    --bg:#0D0E10;       /* רקע */
-    --plate:#16171A;    /* לוחית */
-    --line:#2A2C31;     /* קווים דקים */
-    --or:#FF7A1A;       /* כתום: הדגשה אחת, קווים, צ'יפים, מספרים */
-    --ink:#0D0E10;      /* טקסט על כתום */
-    --text:#FFFFFF;
-    --muted:#B2B4BA;    /* אפור: שורות משנה */
-    --max:1180px;
-    --gutter:clamp(18px,5vw,48px);
-    --hdr:64px;
-    --sec:clamp(56px,7vw,96px);
-  }
-  *,*::before,*::after{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 16px);-webkit-text-size-adjust:100%}
-  body{
-    margin:0;color:var(--text);background-color:var(--bg);
-    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
-    background-size:40px 40px;
-    font-family:"Tzir Narrow",system-ui,"Segoe UI",Arial,sans-serif;font-weight:500;
-    font-size:clamp(1.15rem,1.04rem + .35vw,1.32rem);line-height:1.55;
-    -webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;
-  }
-  img{display:block;max-width:100%}
-  svg{display:block}
-  a{color:inherit}
-  h1,h2,h3{margin:0;font-weight:900;line-height:.95}
-  h2{font-size:clamp(2.4rem,1.5rem + 3.8vw,4.5rem);max-width:16ch}
-  p{margin:0}
-  .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
-  .or{color:var(--or)}
-  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
-  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  section{padding-block:var(--sec)}
-  :focus-visible{outline:3px solid var(--or);outline-offset:3px}
-  .skip{position:fixed;top:8px;right:8px;z-index:100;background:var(--or);color:var(--ink);font-weight:700;padding:10px 16px;text-decoration:none;transform:translateY(-200%)}
-  .skip:focus{transform:none}
+/* header */
+.hdr{position:sticky;top:0;z-index:20;height:var(--hdr);display:flex;align-items:center;justify-content:space-between;padding-inline:var(--pad);background:var(--bg);border-bottom:1px solid transparent;transition:border-color 200ms var(--ease-out)}
+.hdr.stuck{border-bottom-color:var(--rule)}
+.logo{display:inline-grid;align-content:center;gap:5px;min-height:44px;font-weight:900;font-size:26px;line-height:1}
+.hdr-end{display:flex;align-items:center;gap:28px}
+.hdr nav ul{display:flex;gap:26px}
+.hdr nav a{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-weight:700;font-size:17px;text-decoration:underline 2px transparent;text-underline-offset:9px;transition:text-decoration-color 160ms var(--ease-out)}
+.hdr nav a[aria-current]::before{content:"";position:absolute;inset-inline-start:-14px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--or)}
+.menu-btn{display:none}
 
-  /* צ'יפ נושא: לוחית כהה עם פס כתום עליון */
-  .chip{display:inline-block;background:var(--plate);border-top:4px solid var(--or);color:var(--or);font-weight:700;font-size:1.02rem;line-height:1;padding:.6em .85em .55em}
-  .sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:clamp(28px,4vw,48px)}
-  .lead{font-size:clamp(1.2rem,1.05rem + .6vw,1.5rem);max-width:46ch;color:var(--text)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding-inline:26px;font-weight:700;font-size:18px;line-height:1;border:2px solid transparent;transition:transform 160ms var(--ease-out),background-color 160ms var(--ease-out),color 160ms var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn-or{background:var(--or);color:var(--bg)}
+.btn-ghost{border-color:var(--white);color:var(--white)}
+.btn-lg{min-height:60px;font-size:21px;padding-inline:40px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
 
-  /* כפתורים */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:52px;padding:.6em 1.3em;
-       font-family:inherit;font-weight:700;font-size:1.15rem;line-height:1.1;text-decoration:none;border:2px solid transparent;cursor:pointer;
-       transition:background-color .2s,color .2s,border-color .2s}
-  .btn svg{width:22px;height:22px;flex:none}
-  .btn-or{background:var(--or);color:var(--ink)}
-  .btn-or:hover{background:#FF8F3D}
-  .btn-ghost{background:transparent;color:var(--text);border-color:rgba(255,255,255,.75)}
-  .btn-ghost:hover{border-color:var(--or);color:var(--or)}
-  .btns{display:flex;flex-wrap:wrap;gap:12px}
-  button.btn{background-clip:padding-box}
+/* tracer (brand v3) */
+.tracer{display:flex;align-items:flex-start;width:100%;height:14px}
+.tracer .gun{flex:none;width:23px;height:14px;color:var(--or)}
+.tracer .trace{flex:1;height:4px;margin-top:1.2px;background:var(--or);transform-origin:100% 50%}
+.tracer .round{flex:none;width:9px;height:6px;margin-top:.2px;margin-inline-start:3px;color:var(--or)}
+.tracer.sm{height:8px}
+.tracer.sm .gun{width:13px;height:8px}
+.tracer.sm .trace{height:2.5px;margin-top:.6px}
+.tracer.sm .round{width:5px;height:4px;margin-top:0;margin-inline-start:2px}
+.h-wrap{display:inline-grid;gap:12px;justify-items:stretch;align-content:start;max-width:100%}
 
-  /* ============ כותרת עליונה ============ */
-  .hdr{position:fixed;inset:0 0 auto 0;height:var(--hdr);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;
-       padding-inline:var(--gutter);transition:background-color .25s,border-color .25s;border-bottom:1px solid transparent;
-       background:linear-gradient(180deg,rgba(13,14,16,.85),rgba(13,14,16,0))}
-  .hdr.solid{background:var(--bg);border-bottom-color:var(--line)}
-  .logo{display:inline-flex;flex-direction:column;align-items:stretch;text-decoration:none;font-weight:900;font-size:1.65rem;line-height:.9;white-space:nowrap}
-  .logo::after{content:"";height:4px;background:var(--or);margin-top:5px}
-  .hdr nav ul{list-style:none;margin:0;padding:0;display:flex;gap:clamp(16px,2.5vw,32px)}
-  .hdr nav a{text-decoration:none;font-weight:700;font-size:1.1rem;padding:8px 2px;display:inline-block}
-  .hdr nav a:hover{color:var(--or)}
-  .hdr .btn{min-height:42px;padding:.45em 1em;font-size:1.05rem}
-  .hdr-end{display:flex;align-items:center;gap:clamp(16px,2.5vw,32px)}
+/* hero */
+.hero{display:grid;grid-template-rows:minmax(250px,1fr) auto auto;min-height:calc(100svh - var(--hdr));padding-bottom:clamp(20px,3.6vh,40px)}
+.lanes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding-inline:var(--pad);min-height:0}
+.lanes li{min-height:0;display:flex}
+.lane{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:var(--plate);isolation:isolate}
+.lane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.88);transition:transform 200ms var(--ease-out);z-index:-3}
+.lane .ov{position:absolute;inset:0;z-index:-2;background:var(--bg);opacity:.4;transition:opacity 200ms var(--ease-out)}
+.lane::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(13,14,16,.96) 0%,rgba(13,14,16,.7) 30%,rgba(13,14,16,0) 58%)}
+.lane-no{align-self:flex-start;margin:14px 14px 0;min-width:52px;height:52px;padding-inline:12px;display:grid;place-items:center;background:var(--plate);font-weight:900;font-size:34px;line-height:1;color:var(--or)}
+.lane-foot{padding:0 16px 18px;display:grid;gap:8px}
+.lane-title{font-weight:700;font-size:clamp(17px,1.45vw,22px);line-height:1.18;text-wrap:balance}
+.lane-meta{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--grey)}
+.play{display:grid;place-items:center;background:var(--or);transition:opacity 160ms var(--ease-out),transform 160ms var(--ease-out)}
+.lane .play{position:absolute;inset:0;margin:auto;width:56px;height:56px;opacity:0;transform:scale(.9)}
+.lane .play svg{width:20px;height:20px}
+.line{height:3px;background:var(--or);margin-inline:var(--pad);transform-origin:100% 50%}
+.say{padding:clamp(22px,3.4vh,36px) var(--pad) 0}
+.say-main{display:grid;justify-items:start;gap:clamp(14px,2vh,20px)}
+h1{width:max-content;max-width:100%;font-weight:900;font-size:clamp(50px,6.4vw,96px);line-height:.98;text-wrap:balance}
+h1 .w{display:inline-block}
+.m-br{display:none}
+.sub{font-size:clamp(17px,1.5vw,22px);line-height:1.5;color:var(--grey);max-width:40ch}
+.safety{max-width:52ch;font-size:clamp(16px,1.2vw,18px);line-height:1.5}
 
-  /* ============ פתיחה: פסיפס ולוחית ============ */
-  .hero{
-    position:relative;display:grid;gap:6px;background:var(--bg);
-    grid-template-columns:repeat(6,minmax(0,1fr));
-    grid-template-rows:minmax(120px,1fr) auto minmax(120px,1fr);
-    grid-template-areas:"a b c d e f" "H P P P P S" "g h i j k l";
-    min-height:min(100svh,960px);padding:0;
-  }
-  .tile{position:relative;overflow:hidden;background:var(--plate);margin:0}
-  .tile img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.7)}
-  .tile.hl img{filter:none;object-position:50% 30%}
-  .tile.hl::after{content:"";position:absolute;inset:0;border:4px solid var(--or);pointer-events:none}
-  .t-a{grid-area:a}.t-b{grid-area:b}.t-c{grid-area:c}.t-d{grid-area:d}.t-e{grid-area:e}.t-f{grid-area:f}
-  .t-g{grid-area:g}.t-h{grid-area:h}.t-i{grid-area:i}.t-j{grid-area:j}.t-k{grid-area:k}.t-l{grid-area:l}
-  .t-H{grid-area:H}.t-S{grid-area:S}
-  .plate{grid-area:P;position:relative;background:var(--bg);display:flex;flex-direction:column;justify-content:center;
-         padding:clamp(36px,4.5vw,64px) clamp(24px,4.5vw,72px)}
-  .plate .bar{position:absolute;top:0;right:0;left:0;height:8px;background:var(--or);transform-origin:100% 50%;animation:bar .9s cubic-bezier(.2,.8,.2,1) .15s both}
-  .plate .inner{animation:rise .7s ease-out .5s both}
-  @keyframes bar{from{transform:scaleX(0)}to{transform:none}}
-  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .tag{font-weight:700;font-size:clamp(1.1rem,1rem + .4vw,1.35rem);color:var(--muted);margin-bottom:clamp(14px,2vw,22px)}
-  .hero h1{font-size:clamp(3.1rem,1.6rem + 6.2vw,7rem);max-width:11ch}
-  .hero h1 .or{display:block;white-space:nowrap} /* "רק ההתחלה." תמיד בשורה משלה */
-  .hero .sub{margin-top:clamp(16px,2vw,24px);max-width:38ch;font-size:clamp(1.2rem,1.05rem + .55vw,1.5rem)}
-  .hero .btns{margin-top:clamp(24px,3vw,36px)}
+/* sections */
+.sec{display:grid;grid-template-columns:minmax(260px,4fr) minmax(0,8fr);gap:clamp(28px,4vw,72px);align-items:start;padding:clamp(72px,9vw,128px) var(--pad);max-width:var(--max);margin-inline:auto;position:relative}
+.sec::before{content:"";position:absolute;top:0;inset-inline:var(--pad);height:3px;background:var(--or)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;align-content:start;gap:16px;position:sticky;top:calc(var(--hdr) + 32px)}
+.chip{display:inline-block;padding:7px 12px 6px;background:var(--plate);border-top:3px solid var(--or);font-weight:700;font-size:15px;line-height:1}
+h2{font-weight:900;font-size:clamp(36px,4vw,60px);line-height:1;text-wrap:balance}
+.lead{font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:var(--grey);max-width:62ch}
+.viz{min-width:0}
+.viz-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+h3{font-weight:700;font-size:clamp(21px,1.8vw,26px);line-height:1.15}
 
-  /* ============ מי אני ============ */
-  .about .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-  .ring{width:clamp(150px,18vw,230px);aspect-ratio:1;border-radius:50%;border:6px solid var(--or);overflow:hidden;background:var(--plate)}
-  .ring img{width:100%;height:100%;object-fit:cover}
-  .about .big{font-weight:800;font-size:clamp(1.65rem,1.1rem + 2vw,2.7rem);line-height:1.2;max-width:28ch}
-  .about .big .or{white-space:nowrap} /* "50 כדורים בשנה" לא נשבר באמצע */
-  .about .big + p{margin-top:16px;color:var(--muted);font-size:clamp(1.2rem,1.05rem + .6vw,1.55rem)}
+/* about */
+.about-viz{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ring mag" "text text";gap:36px 48px;align-items:center}
+.ring{grid-area:ring;position:relative;isolation:isolate;width:clamp(150px,15vw,220px);aspect-ratio:1;border-radius:50%;padding:6px;border:4px solid var(--or)}
+.ring::before{content:"";position:absolute;inset:-120%;z-index:-1;border-radius:50%;pointer-events:none;
+  background:url("images/rings.svg") center/100% 100% no-repeat;
+  -webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);mask-image:radial-gradient(circle,#000 30%,transparent 70%)}
+.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.mag{grid-area:mag;display:grid;gap:16px;justify-items:start}
+.mag-num{display:flex;align-items:baseline;gap:14px}
+.mag-num bdi{font-weight:900;font-size:clamp(72px,8vw,120px);line-height:.85;color:var(--or)}
+.mag-num span{font-weight:700;font-size:clamp(20px,1.8vw,26px)}
+.rounds{display:grid;grid-template-columns:repeat(10,1fr);gap:12px 14px;width:min(100%,400px)}
+.rd{width:100%;aspect-ratio:7/3;height:auto;color:var(--or)}
+.about-text{grid-area:text;display:grid;gap:12px;max-width:62ch}
+.about-text p{font-size:clamp(18px,1.4vw,21px);line-height:1.55;color:var(--grey)}
+.about-text .big{font-weight:700;font-size:clamp(22px,2vw,30px);line-height:1.35;color:var(--white)}
 
-  /* ============ מוטו: שלושה שלבים ============ */
-  .motto{padding-top:0}
-  .steps3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .steps3 li{display:flex;gap:18px;align-items:flex-start;background:var(--plate);padding:22px 22px 24px}
-  .num{flex:none;width:52px;height:52px;display:grid;place-items:center;background:var(--or);color:var(--ink);font-weight:900;font-size:1.7rem;line-height:1}
-  .steps3 h3{font-size:clamp(1.9rem,1.5rem + 1.2vw,2.5rem)}
-  .steps3 p{margin-top:8px;color:var(--muted);font-size:1.12rem;line-height:1.4}
+/* motto band */
+.motto{max-width:none;padding-inline:max(var(--pad),calc((100% - var(--max)) / 2 + var(--pad)));
+  background:linear-gradient(to left,rgba(13,14,16,.97) 0%,rgba(13,14,16,.9) 30%,rgba(13,14,16,.5) 68%,rgba(13,14,16,.78) 100%),url("images/band-motto.webp") 50% 8%/cover}
+.motto .node{background:rgba(13,14,16,.72)}
+/* flows (motto, process) */
+.flow{display:grid;gap:0}
+.flow-3{grid-template-columns:repeat(3,1fr)}
+.flow-4{grid-template-columns:repeat(4,1fr)}
+.node{position:relative;display:grid;align-content:start;gap:14px;padding:26px 24px 28px;background:var(--plate);margin-inline-end:40px}
+.node:last-child{margin-inline-end:0}
+.node.center{outline:3px solid var(--or);outline-offset:-3px}
+.step{width:48px;height:48px;display:grid;place-items:center;background:var(--or);color:var(--bg);font-weight:900;font-size:26px;line-height:1}
+.node p{font-size:17px;line-height:1.5;color:var(--grey)}
+.link{position:absolute;top:50px;inset-inline-start:100%;width:40px;height:3px;background:var(--or);transform-origin:100% 50%}
+.link::after{content:"";position:absolute;inset-inline-end:-8px;top:-5px;border-block:6.5px solid transparent;border-inline-start:9px solid var(--or)}
 
-  /* ============ מספרים ============ */
-  .stats{border-block:1px solid var(--line);background:var(--plate);padding-block:clamp(48px,6vw,80px)}
-  .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-  .stat .n{font-weight:900;color:var(--or);font-size:clamp(3rem,1.8rem + 4.2vw,5.6rem);line-height:1;font-variant-numeric:tabular-nums}
-  .stat .lbl{margin-top:8px;font-weight:700;font-size:1.15rem;line-height:1.25}
-  .check{width:clamp(52px,1.8rem + 3.6vw,84px);height:auto}
-  .check circle{fill:none;stroke:var(--or);stroke-width:4}
-  .check path{fill:none;stroke:var(--or);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+/* process lane */
+.lane-viz{position:relative;aspect-ratio:1000/300}
+.lane3d{position:absolute;inset:0;width:100%;height:100%}
+.lane-floor{fill:rgba(255,255,255,.035)}
+.lane-edge{fill:none;stroke:rgba(255,255,255,.28);stroke-width:2;vector-effect:non-scaling-stroke}
+.dist{stroke:var(--or);stroke-width:3;vector-effect:non-scaling-stroke}
+.lane-viz .flow-4{position:absolute;inset:0;display:block}
+.lane-viz .node{position:absolute;top:50%;right:calc(100% - var(--x));transform:translate(50%,-50%);padding:10px 14px;display:flex;align-items:center;gap:10px;background:var(--bg);width:max-content}
+.lane-viz .node:nth-child(1){--x:88%}
+.lane-viz .node:nth-child(2){--x:64%}
+.lane-viz .node:nth-child(3){--x:40%}
+.lane-viz .node:nth-child(4){--x:17%}
+.lane-viz .node:nth-child(1) h3{font-size:24px}
+.lane-viz .node:nth-child(2) h3{font-size:21px}
+.lane-viz .node:nth-child(3) h3{font-size:19px}
+.lane-viz .node:nth-child(4) h3{font-size:17px}
+.lane-viz .node:nth-child(2) .step{width:42px;height:42px;font-size:23px}
+.lane-viz .node:nth-child(3) .step{width:37px;height:37px;font-size:20px}
+.lane-viz .node:nth-child(4) .step{width:32px;height:32px;font-size:18px}
+.lane-viz .link{display:none}
 
-  /* ============ הסדרה ביוטיוב ============ */
-  .eps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
-  .ep{background:var(--plate);display:flex;flex-direction:column}
-  .ep-media{position:relative;display:block;aspect-ratio:16/9;background:var(--bg);overflow:hidden}
-  .ep-media img{width:100%;height:100%;object-fit:cover}
-  .ep-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .ep-play{position:absolute;inset:0;text-decoration:none}
-  .ep-play .pb{position:absolute;top:14px;left:14px;width:58px;height:58px;border-radius:50%;background:var(--or);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(13,14,16,.5);transition:transform .2s}
-  .ep-play .pb svg{width:24px;height:24px;margin-left:3px}
-  .ep-play.pb-low .pb{top:auto;bottom:14px}
-  @media (max-width:600px){.ep-play .pb{width:44px;height:44px;top:10px;left:10px;box-shadow:0 0 0 4px rgba(13,14,16,.5)}.ep-play.pb-low .pb{top:auto;bottom:10px}.ep-play .pb svg{width:18px;height:18px;margin-left:2px}}
-  .ep-play:hover .pb,.ep-play:focus-visible .pb{transform:scale(1.07)}
-  .ep-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
-  .ep h3{font-weight:800;font-size:clamp(1.35rem,1.1rem + .8vw,1.75rem);line-height:1.15}
-  .ep-meta{color:var(--muted);font-size:1.02rem}
-  .after-eps{margin-top:clamp(24px,3vw,36px);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .safety{margin-top:18px;color:var(--muted);font-size:1.02rem;max-width:62ch}
+/* series schedule */
+.sched{display:grid;gap:0;border-bottom:1px solid var(--rule)}
+.sched-row{display:grid;grid-template-columns:52px 176px minmax(0,1fr) minmax(160px,28%);align-items:center;gap:20px;padding:12px 6px 12px 18px;border-top:1px solid var(--rule);transition:background-color 160ms var(--ease-out)}
+.sched-no{height:52px;display:grid;place-items:center;font-weight:900;font-size:30px;color:var(--or)}
+.sched-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg)}
+.sched-thumb img{width:100%;height:100%;object-fit:cover;transition:transform 200ms var(--ease-out)}
+.sched-thumb .play{position:absolute;inset-block-end:8px;inset-inline-start:8px;width:30px;height:30px}
+.sched-thumb .play svg{width:12px;height:12px}
+.sched-title{font-weight:700;font-size:clamp(18px,1.5vw,22px);line-height:1.25}
+.sched-len{display:grid;gap:8px}
+.bar{display:block;height:10px;background:rgba(255,255,255,.07)}
+.fill{display:block;height:100%;background:var(--or);transform-origin:100% 50%}
+.len{font-size:16px;color:var(--grey)}
+.series .btns{margin-top:28px}
 
-  /* ============ רילסים מאינסטגרם ============ */
-  .reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-  .reels[hidden]{display:none}
-  .reels-more{margin-top:14px}
-  .reel{display:flex;flex-direction:column;background:var(--plate);border-top:4px solid var(--or)}
-  .reel-handle{display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:700;font-size:1rem;text-decoration:none}
-  .reel-handle svg{width:20px;height:20px;color:var(--or);flex:none}
-  .reel-handle:hover{color:var(--or)}
-  .reel-frame{position:relative;overflow:hidden;background:var(--bg);flex:1}
-  .reel-frame blockquote.instagram-media{margin:0;padding:0;border:0;background:none}
-  .reel-frame iframe.instagram-media{min-width:0!important;width:100%!important;max-width:100%!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
-  .reel{--ig-cut:112px}
-  .reel-frame.ok iframe.instagram-media{margin-bottom:calc(-1 * var(--ig-cut))!important}
-  .reel-frame:not(.ok) .instagram-media{position:absolute!important;inset:0;opacity:0;pointer-events:none}
-  .reel-frame.ok .reel-fallback{display:none}
-  .reel-fallback{position:relative;aspect-ratio:9/14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:var(--bg)}
-  .reel-fallback .btn{min-height:48px;font-size:1rem}
-  .reel-fallback .pb{width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.6);display:grid;place-items:center}
-  .reel-fallback .pb svg{width:26px;height:26px;margin-left:4px}
-  .reel-views{display:flex;align-items:baseline;gap:8px;padding:12px 14px;border-top:1px solid var(--line);font-weight:900;font-size:1.25rem}
-  .reel-views .ltr{color:var(--or);font-variant-numeric:tabular-nums}
-  .reel-views small{font-weight:500;color:var(--muted);font-size:1rem}
-  .reel-views span:only-child{font-weight:700;color:var(--muted);font-size:1rem}
-  .videos-more{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(20px,3vw,32px)}
+/* hub map: a target, one centre, three hits */
+.hubmap{position:relative;aspect-ratio:1000/560}
+.rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring-l{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.5}
+.ring-l.dash{stroke-dasharray:5 9}
+.wire{stroke:var(--or);stroke-width:2.5}
+.hit{fill:var(--or)}
+.hub-center{position:absolute;left:76%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:var(--plate);border:3px solid var(--or)}
+.logo-lg{font-weight:900;font-size:clamp(24px,2.2vw,34px);line-height:1}
+.hub-chs{position:absolute;inset:0}
+.ch{position:absolute;right:calc(100% - var(--x) + 2.6%);top:var(--y);transform:translateY(-50%);width:max-content;max-width:46%;display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:4px 12px}
+.ch-name{font-weight:900;font-size:clamp(24px,2.2vw,32px);line-height:1;transition:color 160ms var(--ease-out)}
+.ch-handle{font-weight:700;font-size:17px;color:var(--or)}
+.ch-what{grid-column:1/-1;font-size:17px;color:var(--grey)}
+.ch-go{grid-row:1;grid-column:3;justify-self:start;width:22px;height:22px;align-self:center;color:var(--white);transition:transform 160ms var(--ease-out)}
 
-  /* ============ כל הרשתות ============ */
-  .hub{padding-top:0}
-  .hub-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .hub-card{height:100%;background:var(--plate);border-top:4px solid var(--or);padding:20px;display:flex;flex-direction:column;gap:6px;text-decoration:none;transition:background-color .2s}
-  .hub-card:hover{background:#1C1D21}
-  .hub-card svg{width:34px;height:34px;color:var(--or);margin-bottom:8px}
-  .hub-card b{font-weight:800;font-size:1.4rem;line-height:1.1}
-  .hub-handle{color:var(--or);font-weight:700;font-size:1.02rem;align-self:flex-start}
-  .hub-what{color:var(--muted);font-size:1.08rem;line-height:1.35}
-  h2 .or{white-space:nowrap}
+/* videos bars */
+.axis{font-size:16px;color:var(--grey)}
+.vbars{display:grid;gap:0;border-bottom:1px solid var(--rule)}
+.vrow{display:grid;grid-template-columns:56px minmax(0,1fr) 150px auto;align-items:center;gap:20px;padding:18px 8px;border-top:1px solid var(--rule);transition:background-color 160ms var(--ease-out)}
+.vrank{font-weight:900;font-size:24px;color:var(--grey)}
+.vbar{display:block;height:28px;background:rgba(255,255,255,.05)}
+.vnum{font-weight:700;font-size:20px;white-space:nowrap}
+.vnum bdi{font-weight:900;color:var(--or);font-size:24px}
+.vgo{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;white-space:nowrap}
+.vgo svg{width:20px;height:20px;transition:transform 160ms var(--ease-out)}
+.more{display:flex;align-items:center;gap:20px;margin-top:28px}
+.more-k{font-weight:700;font-size:18px;color:var(--grey)}
 
-  /* ============ שותפות ============ */
-  .tiles{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-  .tiles li{background:var(--plate);padding:20px;display:flex;flex-direction:column;gap:14px;font-weight:700;font-size:1.2rem;line-height:1.25}
-  .tiles svg{width:34px;height:34px;color:var(--or)}
-  .not-do{margin:clamp(28px,4vw,44px) 0 0;border-right:6px solid var(--or);padding:4px 22px 6px 0}
-  .not-do h3{font-size:clamp(1.6rem,1.3rem + 1vw,2.2rem);margin-bottom:10px}
-  .not-do p{font-weight:800;font-size:clamp(1.3rem,1.1rem + .6vw,1.6rem);line-height:1.3}
+/* values: range rules board beside the lanes */
+.values{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;align-items:stretch}
+.values-photo{margin:0;min-height:100%;overflow:hidden;background:var(--plate)}
+.values-photo img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.board{display:grid;grid-template-columns:minmax(260px,4fr) minmax(0,8fr);gap:24px clamp(28px,4vw,72px);padding:clamp(28px,3.4vw,48px);background:var(--plate);border-top:6px solid var(--or)}
+.board .sh{position:static}
+.rules{display:grid;gap:4px}
+.rules li{display:flex;align-items:center;gap:22px;font-weight:900;font-size:clamp(44px,5vw,76px);line-height:1.05}
+.rule-no{flex:none;width:clamp(44px,4vw,60px);height:clamp(44px,4vw,60px);display:grid;place-items:center;background:var(--or);color:var(--bg);font-size:clamp(24px,2.2vw,34px)}
+.board-foot{grid-column:2;font-weight:700;font-size:clamp(18px,1.4vw,21px);padding-top:18px;border-top:1px solid var(--rule)}
 
-  /* ============ דרכים לעבוד יחד ============ */
-  .collabs{padding-top:0}
-  .collab-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-  .collab{background:var(--plate);padding:20px;display:flex;flex-direction:column;gap:12px;min-height:150px}
-  .collab svg{width:34px;height:34px;color:var(--or)}
-  .collab b{font-weight:800;font-size:1.3rem;line-height:1.15}
-  .collab a{margin-top:auto;font-weight:700;font-size:1rem;color:var(--or);text-underline-offset:4px}
-  .mid-cta{margin-top:clamp(24px,3vw,36px)}
+/* brand area */
+.brand-area{position:relative;border-top:3px solid var(--or);margin-top:24px}
+.brand-area>.sec:first-child::before,.values::before,.contact::before{display:none}
+.values,.contact{padding-top:clamp(36px,4.5vw,64px)}
+.brand-area{border-top-width:6px}
 
-  /* ============ תהליך ============ */
-  .steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;--p:0;list-style:none;margin:0;padding:0}
-  .steps::before,.steps::after{content:"";position:absolute;top:24px;right:26px;left:calc((100% - 36px) / 4 - 26px);height:4px}
-  .steps::before{background:var(--line)}
-  .steps::after{background:var(--or);transform-origin:100% 50%;transform:scaleX(var(--p))}
-  .step{position:relative;display:flex;flex-direction:column;gap:14px}
-  .step .num{background:var(--plate);color:var(--muted);border:2px solid var(--line);transition:background-color .3s,color .3s,border-color .3s}
-  .step.on .num{background:var(--or);color:var(--ink);border-color:var(--or)}
-  .step b{font-weight:800;font-size:clamp(1.3rem,1.1rem + .7vw,1.7rem);line-height:1.15}
+/* partners yes/no */
+.yn{display:grid;grid-template-columns:1.25fr 1fr;gap:6px}
+.yn-col{display:grid;align-content:start;gap:16px;padding:28px;background:var(--plate)}
+.yn-col li{display:flex;align-items:flex-start;gap:14px;font-weight:700;font-size:clamp(19px,1.55vw,23px);line-height:1.3}
+.yn-no{background:transparent;outline:2px dashed rgba(255,255,255,.22);outline-offset:-2px}
+.yn-no h3{color:var(--grey);font-size:18px}
+.yn-no ul{display:grid;gap:16px}
+.mk{flex:none;width:30px;height:30px;padding:3px}
+.mk.yes{background:var(--or);color:var(--bg)}
+.mk.no{border:2px solid var(--grey);color:var(--grey)}
+.num{color:var(--or);font-weight:900}
 
-  /* ============ ערכים ============ */
-  .values{background:var(--plate);border-block:1px solid var(--line);padding-block:clamp(48px,7vw,96px)}
-  .values .band{font-weight:900;font-size:clamp(2.6rem,1.4rem + 5vw,6rem);line-height:.95}
-  .values .note{margin-top:20px;color:var(--muted)}
+/* collabs tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:20px}
+.tile{background:var(--plate)}
+.tile-link{display:grid;align-content:start;gap:12px;height:100%;padding-bottom:16px}
+.tile-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg)}
+.tile-thumb img{width:100%;height:100%;object-fit:cover;filter:saturate(.88);transition:transform 200ms var(--ease-out)}
+.tile-no{position:absolute;top:8px;inset-inline-start:8px;min-width:36px;height:36px;display:grid;place-items:center;background:var(--plate);font-weight:900;font-size:22px;line-height:1;color:var(--or)}
+.tile-t,.tile-go{padding-inline:18px}
+.tile-go{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--or)}
+.tile-go svg{width:18px;height:18px;transition:transform 160ms var(--ease-out)}
+.more-ways{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin-bottom:28px;border-bottom:1px solid var(--rule)}
+.more-ways li{display:flex;align-items:center;gap:12px;padding:14px 4px;border-top:1px solid var(--rule);font-weight:700;font-size:clamp(18px,1.4vw,21px);line-height:1.25}
+.more-ways li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--or)}
+.tile-t{font-weight:700;font-size:clamp(20px,1.6vw,24px);line-height:1.2}
 
-  /* ============ יצירת קשר ============ */
-  .contact h2{max-width:18ch}
-  .contact .lead{margin-top:18px}
-  .contact .btns{margin-top:clamp(24px,3vw,36px)}
+/* stats scoreboard */
+.score{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.score li{display:grid;align-content:start;gap:10px}
+.score .sl{font-weight:900;font-size:clamp(46px,5.2vw,84px);line-height:.95;color:var(--grey);opacity:.45}
+.score .n{font-weight:900;font-size:clamp(46px,5.2vw,84px);line-height:.95;color:var(--or)}
+.score .vmark{width:clamp(46px,5vw,76px);height:clamp(46px,5vw,76px);padding:6px;background:var(--or);color:var(--bg)}
+.score span{font-size:clamp(17px,1.3vw,20px);color:var(--grey)}
 
-  /* ============ כותרת תחתונה ============ */
-  .ftr{border-top:1px solid var(--line);padding-block:40px 120px}
-  .ftr .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start;justify-content:space-between}
-  .ftr .tagline{margin-top:12px;color:var(--muted);font-weight:700}
-  .ftr ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
-  .ftr ul a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;min-height:44px}
-  .ftr ul a:hover{color:var(--or)}
-  .ftr ul svg{width:20px;height:20px;color:var(--or)}
-  .ftr .copy{width:100%;color:var(--muted);font-size:.98rem}
+/* contact */
+.contact{display:block}
+.plate{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:32px;padding:clamp(32px,4.4vw,64px);padding-inline-end:clamp(260px,30vw,440px);background:var(--plate);border-top:6px solid var(--or)}
+.cutout{position:absolute;left:clamp(24px,4vw,72px);bottom:0;height:calc(100% + 72px);max-height:620px;width:auto}
+.plate .sh{position:static}
+.plate h2{font-size:clamp(36px,4.4vw,68px)}
+.c-btns{display:flex;flex-wrap:wrap;gap:12px}
 
-  /* כפתור וואטסאפ צף (טלפון) */
-  .fab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:50%;
-       background:var(--or);color:var(--ink);display:grid;place-items:center;box-shadow:0 10px 26px -8px rgba(0,0,0,.7);transition:opacity .25s,transform .25s}
-  .fab svg{width:30px;height:30px}
-  .fab.hide{opacity:0;transform:translateY(16px);pointer-events:none}
+/* floating WhatsApp: phones only, as on the live page. Quiet on purpose (plate, orange ring): the orange fill stays with each area's one primary */
+.fab{display:none}
 
-  /* ============ מסכים צרים ============ */
-  @media (max-width:1000px){
-    .reels{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .tiles,.collab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .hub-grid{grid-template-columns:1fr}
-    .hub-card{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:center;padding:16px 18px}
-    .hub-card svg{grid-column:1;grid-row:1 / span 3;margin:0;width:38px;height:38px}
-    .hub-card > :not(svg){grid-column:2;justify-self:start}
-    .collab:last-child:nth-child(odd){grid-column:1/-1;min-height:0}
-    .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
-  }
-  @media (max-width:760px){
-    .hdr nav{display:none}
-    .hero{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:38vw auto 38vw;
-          grid-template-areas:"a H b" "P P P" "c S d";min-height:0}
-    .t-e,.t-f,.t-g,.t-h,.t-i,.t-j,.t-k,.t-l{display:none}
-    .tile.hl img{object-position:50% 25%}
-    .about .wrap{grid-template-columns:1fr}
-    .steps3{grid-template-columns:1fr}
-    .eps{grid-template-columns:1fr}
-    .steps{grid-template-columns:1fr 1fr;row-gap:28px}
-    .steps::before,.steps::after{display:none}
-  }
-  @media (min-width:761px){ .fab{display:none} }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *,*::before,*::after{animation:none!important;transition:none!important}
-  }
+/* footer */
+.ftr{position:relative;max-width:var(--max);margin-inline:auto;padding:clamp(56px,7vw,104px) var(--pad) 28px}
+.ftr::before{content:"";position:absolute;top:0;inset-inline:var(--pad);height:3px;background:var(--or)}
+.ftr-tag{font-weight:900;font-size:clamp(40px,6.2vw,92px);line-height:1}
+.ftr-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px 48px;margin-top:clamp(40px,5vw,72px);padding-top:16px;border-top:1px solid var(--rule)}
+.ftr-links{display:flex;flex-wrap:wrap;gap:0 14px;justify-content:center}
+.ftr-links a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-weight:700;font-size:17px;transition:color 160ms var(--ease-out)}
+.copy{font-size:15px;color:var(--grey)}
+
+/* episode player (plays in place, as on the live page) */
+.player{position:fixed;inset:0;margin:auto;width:min(960px,calc(100vw - 2 * var(--pad)));max-height:calc(100svh - 32px);padding:0;border:0;border-top:6px solid var(--or);background:var(--plate);color:var(--white);overflow:auto;
+  opacity:0;transform:scale(.97);transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out),overlay 200ms allow-discrete,display 200ms allow-discrete}
+.player[open]{opacity:1;transform:none}
+@starting-style{.player[open]{opacity:0;transform:scale(.97)}}
+.player::backdrop{background:rgba(6,7,8,.84)}
+.player-bar{display:flex;align-items:center;gap:14px;padding:10px 16px}
+.player-no{flex:none;min-width:40px;height:40px;display:grid;place-items:center;background:var(--bg);font-weight:900;font-size:24px;line-height:1;color:var(--or)}
+.player-t{flex:1;min-width:0;font-weight:700;font-size:clamp(17px,1.6vw,22px);line-height:1.2}
+.player-x{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:14px;background:none;border:2px solid var(--white);color:var(--white);font:700 16px var(--font);cursor:pointer;transition:background-color 160ms var(--ease-out),color 160ms var(--ease-out),transform 160ms var(--ease-out)}
+.player-x:active{transform:scale(.97)}
+.player-x svg{width:16px;height:16px}
+.player-frame{aspect-ratio:16/9;background:var(--bg)}
+.player-frame iframe{display:block;width:100%;height:100%;border:0}
+.player-yt{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:6px 16px;font-weight:700;font-size:16px;color:var(--or)}
+.player-yt svg{width:18px;height:18px}
+
+@media (hover:hover) and (pointer:fine){
+  .hdr nav a:hover{text-decoration-color:var(--or)}
+  .btn-or:hover{background:var(--white);color:var(--bg)}
+  .btn-ghost:hover{background:var(--white);color:var(--bg)}
+  .lane:hover img{transform:scale(1.03)}
+  .lane:hover .ov{opacity:.18}
+  .lane:hover .play{opacity:1;transform:scale(1)}
+  .sched-row:hover,.vrow:hover{background:var(--plate)}
+  .ch:hover .ch-name{color:var(--or)}
+  .sched-row:hover .sched-thumb img,.tile-link:hover .tile-thumb img{transform:scale(1.04)}
+  .ch:hover .ch-go,.vrow:hover .vgo svg,.tile-link:hover .tile-go svg{transform:translateX(-4px)}
+  .ftr-links a:hover{color:var(--or)}
+  .player-x:hover{background:var(--white);color:var(--bg)}
+}
+.lane:focus-visible{outline-offset:-3px}
+.lane:focus-visible .play{opacity:1;transform:scale(1)}
+
+@media (max-width:900px){
+  .sec,.board{grid-template-columns:1fr}
+  .sh{position:static}
+  .board-foot{grid-column:1}
+  .flow-4{grid-template-columns:repeat(2,1fr);row-gap:40px}
+  .flow-4 .node:nth-child(2){margin-inline-end:0}
+  .flow-4 .node:nth-child(2) .link{display:none}
+}
+@media (max-width:760px){
+  .fab{display:grid;place-items:center;position:fixed;z-index:15;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:var(--plate);border:2px solid var(--or);color:var(--or);transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out),visibility 0s}
+  .fab svg{width:28px;height:28px}
+  .fab:active{transform:scale(.97)}
+  .fab.is-away{opacity:0;transform:translateY(12px);visibility:hidden;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out),visibility 0s linear 200ms}
+  :root{--hdr:60px;--pad:16px}
+  .hdr{height:auto;min-height:var(--hdr);flex-wrap:wrap}
+  .hdr nav ul{gap:0 20px;flex-wrap:wrap}
+  .js .menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:12px;background:none;border:2px solid var(--white);color:var(--white);font:700 16px var(--font);cursor:pointer}
+  .menu-btn svg{width:18px;height:18px}
+  .js .hdr nav{position:absolute;top:100%;inset-inline:0;padding:4px var(--pad) 14px;background:var(--bg);border-bottom:3px solid var(--or);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out),visibility 0s linear 180ms}
+  .js .hdr.is-open nav{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+  .js .hdr nav ul{flex-direction:column;flex-wrap:nowrap}
+  .js .hdr nav a{display:flex;justify-content:flex-start;min-height:52px;font-size:20px;border-bottom:1px solid var(--rule)}
+  .js .hdr nav li:last-child a{border-bottom:0}
+  .js .hdr nav a[aria-current]::before{inset-inline-start:auto;inset-inline-end:4px}
+  .logo{font-size:23px}
+  .hero{grid-template-rows:auto auto auto;min-height:0}
+  .lanes{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding-bottom:2px;scrollbar-width:none;height:min(340px,42svh)}
+  .lanes::-webkit-scrollbar{display:none}
+  .lanes li{flex:0 0 39vw;scroll-snap-align:start}
+  .lane-no{margin:10px 10px 0;min-width:40px;height:40px;font-size:26px;padding-inline:9px}
+  .lane-foot{padding:0 11px 12px;gap:6px}
+  .lane-title{font-size:16px}
+  .lane-meta{font-size:14px}
+  .lane .play{position:static;margin:0;flex:none;opacity:1;transform:none;width:24px;height:24px}
+  .lane .play svg{width:10px;height:10px}
+  .say{padding-top:20px}
+  .btns{flex-wrap:nowrap;justify-self:stretch}
+  .btns .btn{flex:1;padding-inline:10px;white-space:nowrap;font-size:17px}
+  .m-br{display:inline}
+  .safety{font-size:15px}
+  .sec{padding-block:64px;gap:28px}
+  .about-viz{grid-template-columns:auto 1fr;grid-template-areas:"ring mag" "text text";gap:24px 18px}
+  .ring{width:112px;padding:4px;border-width:3px}
+  .mag-num{flex-direction:column;gap:4px}
+  .rounds{gap:9px 8px}
+  .flow-3,.flow-4{grid-template-columns:1fr;row-gap:0}
+  .node{margin-inline-end:0;margin-bottom:28px}
+  .node:last-child{margin-bottom:0}
+  .link{top:100%;inset-inline-start:46px;width:3px;height:28px;transform-origin:50% 0}
+  .link::after{inset-inline-end:auto;inset-inline-start:-5px;top:auto;bottom:-8px;border:0;border-inline:6.5px solid transparent;border-top:9px solid var(--or)}
+  .flow-3 .node{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:14px 16px;margin-bottom:22px}
+  .flow-3 .step{grid-row:1/3;width:44px;height:44px;font-size:24px}
+  .flow-3 .node p{font-size:16px;line-height:1.4}
+  .flow-3 .link{inset-inline-start:36.5px;height:22px}
+  .flow-4 .node:nth-child(2) .link{display:block}
+  .flow-4 .node{display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:22px}
+  .flow-4 .step{width:40px;height:40px;font-size:22px}
+  .flow-4 .link{inset-inline-start:34.5px;height:22px}
+  .flow-4 .node:nth-child(2){margin-inline-end:0}
+  .sched-row{grid-template-columns:36px 112px minmax(0,1fr);grid-template-areas:"no th ti" "no th len";gap:6px 12px;padding:8px}
+  .sched-no{grid-area:no;font-size:24px;height:auto}
+  .sched-thumb{grid-area:th}
+  .sched-title{grid-area:ti;font-size:16px}
+  .sched-len{grid-area:len;gap:5px}
+  .bar{height:6px}
+  .len{font-size:14px}
+  .hubmap{aspect-ratio:auto;display:grid;gap:10px}
+  .rings{display:none}
+  .hub-center{position:static;transform:none;width:150px;justify-self:start}
+  .logo-lg{font-size:24px}
+  .hub-chs{position:static;display:grid;gap:0;border-bottom:1px solid var(--rule)}
+  .ch{position:static;transform:none;width:auto;max-width:none;padding:16px 4px;border-top:1px solid var(--rule)}
+  .ch-go{justify-self:end}
+  .motto{background-position:35% 0;background-size:auto,340% auto}
+  .values{grid-template-columns:1fr}
+  .values-photo{height:220px;min-height:0}
+  .lane-viz{aspect-ratio:auto}
+  .lane3d{display:none}
+  .lane-viz .flow-4{position:static;display:grid}
+  .lane-viz .node{position:relative;top:auto;right:auto;transform:none;width:auto;background:var(--plate)}
+  .lane-viz .node h3{font-size:19px !important}
+  .lane-viz .link{display:block}
+  .plate{padding-inline-end:clamp(20px,6vw,32px);padding-top:0}
+  .cutout{position:relative;left:auto;bottom:auto;height:250px;max-height:none;justify-self:end;margin:-96px 0 -24px}
+  .vrow{grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"rk nm go" "rk bar bar";gap:10px 12px;padding:14px}
+  .vrank{grid-area:rk;font-size:18px}
+  .vbar{grid-area:bar;height:14px}
+  .vnum{grid-area:nm;font-size:17px}
+  .vnum bdi{font-size:20px}
+  .vgo{grid-area:go;font-size:14px}
+  .more{flex-wrap:wrap}
+  .rules li{gap:14px}
+  .yn{grid-template-columns:1fr}
+  .yn-col{padding:20px}
+  .tiles{grid-template-columns:1fr}
+  .tile-link{grid-template-columns:128px minmax(0,1fr);align-content:center;align-items:center;gap:4px 0;padding:0}
+  .tile-thumb{grid-row:1/3}
+  .tile-t{align-self:end}
+  .tile-go{align-self:start}
+  .tile-no{min-width:28px;height:28px;font-size:18px;top:6px;inset-inline-start:6px}
+  .more-ways{grid-template-columns:1fr}
+  .score{display:grid;grid-template-columns:1fr auto 1fr;gap:28px 16px}
+  .score .sl-mid{display:none}
+  .c-btns{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .c-btns .btn-lg{grid-column:1/-1}
+  .ftr-row{grid-template-columns:1fr;justify-items:start}
+  .ftr-links{justify-content:flex-start;gap:0 10px;margin-inline-start:-6px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .lane img,.sched-thumb img,.tile-thumb img,.ch-go,.vgo svg,.tile-go svg,.btn,.player-x,.fab,.fab.is-away{transition:none}
+  .js .hdr nav,.player,.fab.is-away{transition:none;transform:none}
+}
+@media (prefers-contrast:more){
+  :root{--grey:#E6E7EA;--rule:rgba(255,255,255,.34)}
+  .grain{display:none}
+  .lane .ov{opacity:.55}
+}
+@media (forced-colors:active){
+  .fill,.step,.rule-no,.line,.trace,.sec::before,.ftr::before,.mk,.lane-no,.play,.btn-or,.dist,.wire,.hit,.gun,.round,.rd{forced-color-adjust:none}
+  .btn-ghost,.menu-btn,.player-x{border-color:ButtonText}
+}
+
 </style>
 </head>
 <body>
-<a class="skip" href="#main">דלג לתוכן</a>
-
-<!-- icon sprite -->
+<div class="grain" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.25 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23a7.48 7.48 0 0 1-1.38-1.72c-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
-  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path fill="#fff" d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
-  <symbol id="m-train" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5"/></symbol>
-  <symbol id="i-audience" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.8 14.1c2.9.3 5.2 2.5 5.2 5.9"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.3 5 7.8 4.5 3 4.5v14c4.8 0 7.3.5 9 2 1.7-1.5 4.2-2 9-2v-14c-4.8 0-7.3.5-9 2Z"/><path d="M12 6.5v14"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18"/><path d="m4.5 16 5-5 3.5 3.5L20 7.5"/><path d="M15 7.5h5v5"/></symbol>
-  <symbol id="c-review" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5.2 5.2"/><path d="m7.8 10.6 1.9 1.9 3.5-3.7"/></symbol>
-  <symbol id="c-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="13.5" rx="2"/><path d="M8 6.5 9.5 4h5L16 6.5"/><circle cx="12" cy="13.2" r="3.7"/><circle cx="18" cy="9.5" r=".5" fill="currentColor"/></symbol>
-  <symbol id="c-cert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 17H4.5A1.5 1.5 0 0 1 3 15.5v-10A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5V11"/><path d="M7 8.5h10M7 12h5"/><circle cx="17.5" cy="15" r="3"/><path d="M15.8 17.5 15.2 22l2.3-1.2 2.3 1.2-.6-4.5"/></symbol>
-  <symbol id="c-series" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7.5" width="14.5" height="13" rx="1.6"/><path d="M6.5 4.5h12A2.5 2.5 0 0 1 21 7v9.5"/><path d="M8 11v5.5l4.5-2.75Z"/></symbol>
-  <symbol id="c-ongoing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14.2 5"/><path d="M4 12a8 8 0 0 1 14.2-5"/><path d="M18.5 3v4h-4"/><path d="M5.5 21v-4h4"/></symbol>
-  <symbol id="c-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M10.3 7.8v5.4l4.3-2.7Z"/></symbol>
-  <symbol id="i-yt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.3v5.4l4.6-2.7Z" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58l11.09 14.47Z"/></symbol>
-  <symbol id="i-play-dark" viewBox="0 0 24 24"><path fill="#0D0E10" d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+  <symbol id="gun" viewBox="0 0 23 14"><path fill="currentColor" d="M0 1h23v4.4h-1.2l1.3 7.4c.1.7-.4 1.2-1.1 1.2h-4.1c-.6 0-1-.4-1.1-1l-.9-5.2h-2.2c-.3 1.4-1.3 2.2-2.8 2.2V8.6c.8 0 1.3-.4 1.4-.8V5.4H0Z"/></symbol>
+  <symbol id="round" viewBox="0 0 9 6"><path fill="currentColor" d="M3 0h6v6H3C1.3 6 0 4.7 0 3s1.3-3 3-3Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="#0D0E10" d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="larr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" d="M19 12H6M11 6.5 5.5 12l5.5 5.5"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.25 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23a7.48 7.48 0 0 1-1.38-1.72c-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
 </svg>
-
-<header class="hdr" id="hdr">
-  <a class="logo" href="#top" aria-label="אזרח חמוש, לראש העמוד">אזרח חמוש</a>
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="hdr">
+  <a class="logo" href="#main" aria-label="אזרח חמוש, לראש העמוד"><span>אזרח חמוש</span><span class="tracer sm" aria-hidden="true"><svg class="gun"><use href="#gun"/></svg><span class="trace"></span><svg class="round"><use href="#round"/></svg></span></a>
   <div class="hdr-end">
-    <nav aria-label="ניווט ראשי">
-      <ul>
-        <li><a href="#series">הסדרה</a></li>
-        <li><a href="#hub">רשתות</a></li>
-        <li><a href="#partners">למותגים</a></li>
-      </ul>
-    </nav>
-    <a class="btn btn-or" href="#contact" data-goal="header-contact">יצירת קשר</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16"/></svg>תפריט</button>
+    <nav id="site-nav" aria-label="ניווט ראשי"><ul>
+      <li><a href="#series">הסדרה</a></li><li><a href="#hub">רשתות</a></li><li><a href="#partners">למותגים</a></li><li><a class="hdr-link" href="#contact" data-goal="header-contact">יצירת קשר</a></li>
+    </ul></nav>
   </div>
 </header>
-
-<main id="main">
-  <!-- ================= פתיחה ================= -->
+<main id="main" tabindex="-1">
   <section class="hero" id="top" aria-labelledby="h1">
-    <figure class="tile t-a" aria-hidden="true"><img src="images/m03.webp" width="480" height="384" alt="" decoding="async"></figure>
-    <figure class="tile t-b" aria-hidden="true"><img src="images/m01.webp" width="480" height="384" alt="" decoding="async"></figure>
-    <figure class="tile t-c" aria-hidden="true"><img src="images/m02.webp" width="480" height="384" alt="" decoding="async"></figure>
-    <figure class="tile t-d" aria-hidden="true"><img src="images/m04.webp" width="480" height="384" alt="" decoding="async"></figure>
-    <figure class="tile t-e" aria-hidden="true"><img src="images/m05.webp" width="480" height="384" alt="" decoding="async"></figure>
-    <figure class="tile t-f" aria-hidden="true"><img src="images/m06.webp" width="480" height="384" alt="" decoding="async"></figure>
-    <figure class="tile t-H hl"><img src="images/m-highlight.webp" width="520" height="787" alt="אלון מליק במטווח, עם אוזניות ומשקפי מגן" fetchpriority="high"></figure>
-    <div class="plate">
-      <span class="bar" aria-hidden="true"></span>
-      <div class="inner">
-        <h1 id="h1">הרישיון הוא <span class="or">רק ההתחלה.</span></h1>
-        <p class="sub">אני מתעד את הדרך מאזרח עם נשק לאזרח מוכן, ומזמין את מי שמאמין באותו דבר להצטרף.</p>
+    <ol class="lanes" aria-label="הפרקים המלאים ביוטיוב">
+      <li><a class="lane" href="https://youtu.be/fy8zPM7Ds6I" target="_blank" rel="noopener" data-yt="fy8zPM7Ds6I" data-no="1" data-title="אזרח חמוש זו אחריות גדולה" aria-label="פרק 1: אזרח חמוש זו אחריות גדולה, 5:33 דקות, לצפייה">
+        <img src="images/lane-1.webp" alt="" loading="eager">
+        <span class="ov"></span>
+        <span class="lane-no" aria-hidden="true">1</span>
+        <span class="lane-foot" aria-hidden="true"><span class="lane-title">אזרח חמוש זו אחריות גדולה</span><span class="lane-meta"><span class="play"><svg><use href="#play"/></svg></span><span><bdi class="ltr">5:33</bdi> דקות</span></span></span>
+      </a></li><li><a class="lane" href="https://youtu.be/6C5QuFkGoM8" target="_blank" rel="noopener" data-yt="6C5QuFkGoM8" data-no="2" data-title="יסודות הירי באקדח: אחיזה, כיוון והדק" aria-label="פרק 2: יסודות הירי באקדח: אחיזה, כיוון והדק, 5:02 דקות, לצפייה">
+        <img src="images/lane-2.webp" alt="" loading="eager">
+        <span class="ov"></span>
+        <span class="lane-no" aria-hidden="true">2</span>
+        <span class="lane-foot" aria-hidden="true"><span class="lane-title">יסודות הירי באקדח: אחיזה, כיוון והדק</span><span class="lane-meta"><span class="play"><svg><use href="#play"/></svg></span><span><bdi class="ltr">5:02</bdi> דקות</span></span></span>
+      </a></li><li><a class="lane" href="https://youtu.be/Y81A3HqVYDM" target="_blank" rel="noopener" data-yt="Y81A3HqVYDM" data-no="3" data-title="אבא, אקדח בן 42 ורישיון אחד לחדש" aria-label="פרק 3: אבא, אקדח בן 42 ורישיון אחד לחדש, 3:47 דקות, לצפייה">
+        <img src="images/lane-3.webp" alt="" loading="lazy">
+        <span class="ov"></span>
+        <span class="lane-no" aria-hidden="true">3</span>
+        <span class="lane-foot" aria-hidden="true"><span class="lane-title">אבא, אקדח בן 42 ורישיון אחד לחדש</span><span class="lane-meta"><span class="play"><svg><use href="#play"/></svg></span><span><bdi class="ltr">3:47</bdi> דקות</span></span></span>
+      </a></li><li><a class="lane" href="https://youtu.be/rlwVjicnWQg" target="_blank" rel="noopener" data-yt="rlwVjicnWQg" data-no="4" data-title="איזה גודל אקדח מתאים לך?" aria-label="פרק 4: איזה גודל אקדח מתאים לך?, 5:02 דקות, לצפייה">
+        <img src="images/lane-4.webp" alt="" loading="lazy">
+        <span class="ov"></span>
+        <span class="lane-no" aria-hidden="true">4</span>
+        <span class="lane-foot" aria-hidden="true"><span class="lane-title">איזה גודל אקדח מתאים לך?</span><span class="lane-meta"><span class="play"><svg><use href="#play"/></svg></span><span><bdi class="ltr">5:02</bdi> דקות</span></span></span>
+      </a></li><li><a class="lane" href="https://youtu.be/UQqseJcdAD0" target="_blank" rel="noopener" data-yt="UQqseJcdAD0" data-no="5" data-title="אימון מציל חיים" aria-label="פרק 5: אימון מציל חיים, 6:41 דקות, לצפייה">
+        <img src="images/lane-5.webp" alt="" loading="lazy">
+        <span class="ov"></span>
+        <span class="lane-no" aria-hidden="true">5</span>
+        <span class="lane-foot" aria-hidden="true"><span class="lane-title">אימון מציל חיים</span><span class="lane-meta"><span class="play"><svg><use href="#play"/></svg></span><span><bdi class="ltr">6:41</bdi> דקות</span></span></span>
+      </a></li>
+    </ol>
+    <div class="line" aria-hidden="true"></div>
+    <div class="say">
+      <div class="say-main">
+        <div class="h-wrap hero-h">
+          <h1 id="h1"><span class="w">הרישיון</span> <span class="w">הוא</span><br class="m-br"> <span class="w">רק</span> <span class="w or">ההתחלה</span></h1>
+          <span class="tracer " aria-hidden="true"><svg class="gun"><use href="#gun"/></svg><span class="trace"></span><svg class="round"><use href="#round"/></svg></span>
+        </div>
+        <p class="sub">אני מתעד את הדרך מאזרח עם נשק לאזרח מוכן, ומזמין את מי שמאמין באותו דבר להצטרף</p>
         <div class="btns">
-          <a class="btn btn-or" href="#series" data-goal="hero-watch">לצפייה בתוכן</a>
+          <a class="btn btn-or" href="https://youtu.be/fy8zPM7Ds6I" target="_blank" rel="noopener" data-yt="fy8zPM7Ds6I" data-no="1" data-title="אזרח חמוש זו אחריות גדולה" data-goal="hero-watch">לצפייה בתוכן</a>
           <a class="btn btn-ghost" href="#hub" data-goal="hero-hub">לכל הרשתות</a>
         </div>
-      </div>
-    </div>
-    <figure class="tile t-S" aria-hidden="true"><img src="images/m-side.webp" width="480" height="727" alt="" decoding="async"></figure>
-    <figure class="tile t-g" aria-hidden="true"><img src="images/m07.webp" width="480" height="384" alt="" decoding="async"></figure>
-    <figure class="tile t-h" aria-hidden="true"><img src="images/m08.webp" width="480" height="384" alt="" decoding="async"></figure>
-    <figure class="tile t-i" aria-hidden="true"><img src="images/m09.webp" width="480" height="384" alt="" decoding="async"></figure>
-    <figure class="tile t-j" aria-hidden="true"><img src="images/m10.webp" width="480" height="384" alt="" decoding="async"></figure>
-    <figure class="tile t-k" aria-hidden="true"><img src="images/m11.webp" width="480" height="384" alt="" decoding="async"></figure>
-    <figure class="tile t-l" aria-hidden="true"><img src="images/m12.webp" width="480" height="384" alt="" decoding="async"></figure>
-  </section>
-
-  <!-- ================= מי אני ================= -->
-  <section class="about" id="about" aria-labelledby="about-h">
-    <div class="wrap">
-      <div class="ring"><img src="images/about-portrait.webp" width="360" height="360" alt="אלון מליק ליד שלט של מטווח" loading="lazy" decoding="async"></div>
-      <div>
-        <h2 id="about-h" class="sr-only">מי אני</h2>
-        <p class="big">אני לא מדריך ירי. אני אזרח חמוש, לוחם מילואים ואבא, שהבין ש־<span class="or">50 כדורים בשנה</span> זה לא מספיק.</p>
-        <p>אז התחלתי ללמוד, לשאול ולהתאמן, ולשתף את כל מה שאני לומד.</p>
+        <p class="safety">עבודה עם אקדח היא אינדיבידואלית, ולא לומדים לירות מסרטונים. מתאמנים רק במטווח, עם מדריך ירי מוסמך.</p>
       </div>
     </div>
   </section>
-
-  <!-- ================= מוטו ================= -->
-  <section class="motto" id="motto" aria-labelledby="motto-h">
-    <div class="wrap">
-      <h2 id="motto-h" class="sr-only">תתחמשו, תצטיידו, תתאמנו</h2>
-      <ol class="steps3">
-        <li><span class="num" aria-hidden="true">1</span><div><h3>תתחמשו</h3><p>רישוי, זכאות ואחריות, בשפה פשוטה.</p></div></li>
-        <li><span class="num" aria-hidden="true">2</span><div><h3>תצטיידו</h3><p>נשיאה, אחסון ותחזוקה, מנקודת מבט של צרכן.</p></div></li>
-        <li><span class="num" aria-hidden="true">3</span><div><h3>תתאמנו</h3><p>אימון כהרגל, לא כמטלה של פעם בשנה.</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ================= הסדרה ביוטיוב ================= -->
-  <section class="series" id="series" aria-labelledby="series-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="chip">יוטיוב</span>
-        <h2 id="series-h">הפרקים <span class="or">המלאים</span></h2>
+  <section class="sec about" id="about" aria-labelledby="about-h">
+    <header class="sh"><div class="h-wrap"><h2 id="about-h">מי <span class="or">אני</span></h2><span class="tracer " aria-hidden="true"><svg class="gun"><use href="#gun"/></svg><span class="trace"></span><svg class="round"><use href="#round"/></svg></span></div></header>
+    <div class="viz about-viz">
+      <figure class="ring"><img src="images/about-ring.webp" alt="אלון מליק ליד שלט המטווח" width="360" height="360" loading="lazy"></figure>
+      <div class="mag">
+        <div class="mag-num"><bdi class="ltr">50</bdi><span>כדורים בשנה</span></div>
+        <div class="rounds" aria-hidden="true"><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg><svg class="rd" viewBox="0 0 14 6"><path fill="currentColor" d="M6 0h8v6H6C3 6 0 4.2 0 3s3-3 6-3Z"/></svg></div>
       </div>
-      <div class="eps">
-        <article class="ep">
-          <div class="ep-media">
-            <img src="https://i.ytimg.com/vi/fy8zPM7Ds6I/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
-            <a class="ep-play" href="https://youtu.be/fy8zPM7Ds6I" target="_blank" rel="noopener" data-yt="fy8zPM7Ds6I" data-title="אזרח חמוש זו אחריות גדולה" aria-label="לצפייה בפרק: אזרח חמוש זו אחריות גדולה"><span class="pb" aria-hidden="true"><svg><use href="#i-play-dark"/></svg></span></a>
-          </div>
-          <div class="ep-body">
-            <h3>אזרח חמוש זו אחריות גדולה</h3>
-            <p class="ep-meta"><span class="ltr">5:33</span> דקות</p>
-          </div>
-        </article>
-        <article class="ep">
-          <div class="ep-media">
-            <img src="images/ep05.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
-            <a class="ep-play" href="https://youtu.be/6C5QuFkGoM8" target="_blank" rel="noopener" data-yt="6C5QuFkGoM8" data-title="יסודות הירי באקדח: אחיזה, כיוון והדק" aria-label="לצפייה בפרק: יסודות הירי באקדח: אחיזה, כיוון והדק"><span class="pb" aria-hidden="true"><svg><use href="#i-play-dark"/></svg></span></a>
-          </div>
-          <div class="ep-body">
-            <h3>יסודות הירי באקדח: אחיזה, כיוון והדק</h3>
-            <p class="ep-meta"><span class="ltr">5:02</span> דקות</p>
-          </div>
-        </article>
-        <article class="ep">
-          <div class="ep-media">
-            <img src="images/ep01.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
-            <a class="ep-play pb-low" href="https://youtu.be/Y81A3HqVYDM" target="_blank" rel="noopener" data-yt="Y81A3HqVYDM" data-title="אבא, אקדח בן 42 ורישיון אחד לחדש" aria-label="לצפייה בפרק: אבא, אקדח בן 42 ורישיון אחד לחדש"><span class="pb" aria-hidden="true"><svg><use href="#i-play-dark"/></svg></span></a>
-          </div>
-          <div class="ep-body">
-            <h3>אבא, אקדח בן 42 ורישיון אחד לחדש</h3>
-            <p class="ep-meta"><span class="ltr">3:47</span> דקות</p>
-          </div>
-        </article>
-        <article class="ep">
-          <div class="ep-media">
-            <img src="images/ep03.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
-            <a class="ep-play" href="https://youtu.be/rlwVjicnWQg" target="_blank" rel="noopener" data-yt="rlwVjicnWQg" data-title="איזה גודל אקדח מתאים לך?" aria-label="לצפייה בפרק: איזה גודל אקדח מתאים לך?"><span class="pb" aria-hidden="true"><svg><use href="#i-play-dark"/></svg></span></a>
-          </div>
-          <div class="ep-body">
-            <h3>איזה גודל אקדח מתאים לך?</h3>
-            <p class="ep-meta"><span class="ltr">5:02</span> דקות</p>
-          </div>
-        </article>
-        <article class="ep">
-          <div class="ep-media">
-            <img src="images/ep04.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
-            <a class="ep-play" href="https://youtu.be/UQqseJcdAD0" target="_blank" rel="noopener" data-yt="UQqseJcdAD0" data-title="אימון מציל חיים" aria-label="לצפייה בפרק: אימון מציל חיים"><span class="pb" aria-hidden="true"><svg><use href="#i-play-dark"/></svg></span></a>
-          </div>
-          <div class="ep-body">
-            <h3>אימון מציל חיים</h3>
-            <p class="ep-meta"><span class="ltr">6:41</span> דקות</p>
-          </div>
-        </article>
-      </div>
-      <div class="after-eps">
-        <a class="btn btn-or" href="https://www.youtube.com/@Alon_Malik?sub_confirmation=1" target="_blank" rel="noopener" data-goal="yt-subscribe"><svg aria-hidden="true"><use href="#i-yt"/></svg>להרשמה לערוץ</a>
-        <a class="btn btn-ghost" href="https://www.youtube.com/@Alon_Malik/videos" target="_blank" rel="noopener" data-goal="yt-all">לכל הפרקים ביוטיוב</a>
-      </div>
-      <p class="safety">עבודה עם אקדח היא אינדיבידואלית, ולא לומדים לירות מסרטונים. מתאמנים רק במטווח, עם מדריך ירי מוסמך.</p>
-    </div>
-  </section>
-
-  <!-- ================= כל הרשתות ================= -->
-  <section class="hub" id="hub" aria-labelledby="hub-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="chip">רשתות</span>
-        <h2 id="hub-h">כל התוכן, <span class="or">בכל הרשתות</span></h2>
-      </div>
-      <ul class="hub-grid">
-        <li><a class="hub-card" href="https://www.youtube.com/@Alon_Malik" target="_blank" rel="noopener" data-goal="hub-youtube"><svg aria-hidden="true"><use href="#i-yt"/></svg><b>יוטיוב</b><span class="ltr hub-handle">@Alon_Malik</span><span class="hub-what">הפרקים המלאים של הסדרה</span></a></li>
-        <li><a class="hub-card" href="https://instagram.com/alonmalik_" target="_blank" rel="noopener" data-goal="hub-instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg><b>אינסטגרם</b><span class="ltr hub-handle">@alonmalik_</span><span class="hub-what">רילסים קצרים מהסדרה</span></a></li>
-        <li><a class="hub-card" href="https://x.com/malikalon7" target="_blank" rel="noopener" data-goal="hub-x"><svg aria-hidden="true"><use href="#i-x"/></svg><b>X</b><span class="ltr hub-handle">@malikalon7</span><span class="hub-what">סרטונים ושרשורים מהסדרה</span></a></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ================= רילסים ================= -->
-  <section class="videos" id="videos" aria-labelledby="videos-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="chip">אינסטגרם</span>
-        <h2 id="videos-h">התוכן שהקהל בוחר</h2>
-      </div>
-      <div class="reels">
-        <article class="reel">
-          <a class="reel-handle" target="_blank" rel="noopener" href="https://instagram.com/alonmalik_" aria-label="אינסטגרם @alonmalik_"><svg aria-hidden="true"><use href="#i-ig"/></svg><span class="ltr">@alonmalik_</span></a>
-          <div class="reel-frame">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DY6xADJI5hj/" data-instgrm-version="14"></blockquote>
-            <div class="reel-fallback">
-              <span class="pb" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              <a class="btn btn-or" target="_blank" rel="noopener" href="https://www.instagram.com/reel/DY6xADJI5hj/"><svg aria-hidden="true"><use href="#i-ig"/></svg>לצפייה באינסטגרם</a>
-            </div>
-          </div>
-          <div class="reel-views"><span class="ltr">206K</span><small>צפיות</small></div>
-        </article>
-        <article class="reel">
-          <a class="reel-handle" target="_blank" rel="noopener" href="https://instagram.com/alonmalik_" aria-label="אינסטגרם @alonmalik_"><svg aria-hidden="true"><use href="#i-ig"/></svg><span class="ltr">@alonmalik_</span></a>
-          <div class="reel-frame">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYBkQg6Iq50/" data-instgrm-version="14"></blockquote>
-            <div class="reel-fallback">
-              <span class="pb" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              <a class="btn btn-or" target="_blank" rel="noopener" href="https://www.instagram.com/reel/DYBkQg6Iq50/"><svg aria-hidden="true"><use href="#i-ig"/></svg>לצפייה באינסטגרם</a>
-            </div>
-          </div>
-          <div class="reel-views"><span class="ltr">58.9K</span><small>צפיות</small></div>
-        </article>
-        <article class="reel">
-          <a class="reel-handle" target="_blank" rel="noopener" href="https://instagram.com/alonmalik_" aria-label="אינסטגרם @alonmalik_"><svg aria-hidden="true"><use href="#i-ig"/></svg><span class="ltr">@alonmalik_</span></a>
-          <div class="reel-frame">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DaA9UBro5bs/" data-instgrm-version="14"></blockquote>
-            <div class="reel-fallback">
-              <span class="pb" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              <a class="btn btn-or" target="_blank" rel="noopener" href="https://www.instagram.com/reel/DaA9UBro5bs/"><svg aria-hidden="true"><use href="#i-ig"/></svg>לצפייה באינסטגרם</a>
-            </div>
-          </div>
-          <div class="reel-views"><span class="ltr">52.6K</span><small>צפיות</small></div>
-        </article>
-        <article class="reel">
-          <a class="reel-handle" target="_blank" rel="noopener" href="https://instagram.com/alonmalik_" aria-label="אינסטגרם @alonmalik_"><svg aria-hidden="true"><use href="#i-ig"/></svg><span class="ltr">@alonmalik_</span></a>
-          <div class="reel-frame">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYNV_Phoqyv/" data-instgrm-version="14"></blockquote>
-            <div class="reel-fallback">
-              <span class="pb" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              <a class="btn btn-or" target="_blank" rel="noopener" href="https://www.instagram.com/reel/DYNV_Phoqyv/"><svg aria-hidden="true"><use href="#i-ig"/></svg>לצפייה באינסטגרם</a>
-            </div>
-          </div>
-          <div class="reel-views"><span class="ltr">18.6K</span><small>צפיות</small></div>
-        </article>
-      </div>
-      <div class="reels reels-more" id="reels-more" hidden></div>
-      <div class="videos-more">
-        <button type="button" class="btn btn-ghost" id="reels-toggle" aria-expanded="false" aria-controls="reels-more"><span>עוד מהסדרה</span></button>
-        <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://instagram.com/alonmalik_"><svg aria-hidden="true"><use href="#i-ig"/></svg>לכל התוכן באינסטגרם</a>
+      <div class="about-text">
+        <p class="big">אני לא מדריך ירי. אני אזרח חמוש, לוחם מילואים ואבא, שהבין ש־<bdi class="ltr">50</bdi> כדורים בשנה זה לא מספיק.</p>
+        <p>אז התחלתי ללמוד, לשאול ולהתאמן, ולשתף את כל מה שאני לומד</p>
       </div>
     </div>
   </section>
-
-  <!-- ================= ערכים ================= -->
-  <section class="values" id="values" aria-labelledby="values-h">
-    <div class="wrap">
-      <h2 id="values-h" class="sr-only">הערכים</h2>
-      <p class="band">בטיחות. אחריות. <span class="or">שקיפות.</span></p>
-      <p class="note">כל תוכן בשיתוף פעולה מסומן בגילוי נאות.</p>
-    </div>
+  <section class="sec motto" id="motto" aria-labelledby="motto-h">
+    <header class="sh"><div class="h-wrap"><h2 id="motto-h">תתחמשו, תצטיידו, <span class="or">תתאמנו</span></h2><span class="tracer " aria-hidden="true"><svg class="gun"><use href="#gun"/></svg><span class="trace"></span><svg class="round"><use href="#round"/></svg></span></div></header>
+    <div class="viz"><ol class="flow flow-3"><li class="node"><span class="step" aria-hidden="true">1</span><h3>תתחמשו</h3><p>רישוי, זכאות ואחריות, בשפה פשוטה</p><span class="link" aria-hidden="true"></span></li><li class="node"><span class="step" aria-hidden="true">2</span><h3>תצטיידו</h3><p>נשיאה, אחסון ותחזוקה, מנקודת מבט של צרכן</p><span class="link" aria-hidden="true"></span></li><li class="node center"><span class="step" aria-hidden="true">3</span><h3>תתאמנו</h3><p>אימון כהרגל, לא כמטלה של פעם בשנה</p></li></ol></div>
   </section>
-
-  <!-- ================= למותגים ================= -->
-  <!-- ================= שותפות ================= -->
-  <section class="partners" id="partners" aria-labelledby="partners-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="chip">למותגים</span>
-        <h2 id="partners-h">שותפות, <span class="or">לא פרסומת</span></h2>
-      </div>
-      <p class="lead">אני עובד עם מטווחים, מדריכים, חנויות ויצרני ציוד שיכולים לעזור לאזרחים חמושים להיות מוכנים יותר. אני ממליץ רק על מה שהייתי משתמש בו בעצמי.</p>
-      <ul class="tiles">
-        <li><svg aria-hidden="true"><use href="#i-audience"/></svg>קהל שנושא נשק ביומיום</li>
-        <li><svg aria-hidden="true"><use href="#i-shield"/></svg>אמון שנבנה על שקיפות</li>
-        <li><svg aria-hidden="true"><use href="#i-book"/></svg>תוכן שמלמד, לא רק מציג</li>
-        <li><svg aria-hidden="true"><use href="#i-chart"/></svg>10 שנות ניסיון בשיווק ואסטרטגיה</li>
-      </ul>
-      <div class="not-do">
-        <h3>מה אני לא עושה</h3>
-        <p>לא ממליץ על מה שלא ניסיתי.</p>
-        <p>לא מקדם שום דבר שאני לא מאמין בו.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= דרכים לעבוד יחד ================= -->
-  <section class="collabs" id="collabs" aria-labelledby="collabs-h">
-    <div class="wrap">
-      <h2 id="collabs-h" class="sr-only">דרכים לעבוד יחד</h2>
-      <ul class="collab-grid">
-        <li class="collab"><svg aria-hidden="true"><use href="#c-review"/></svg><b>סקירת ציוד</b><a href="https://youtu.be/rlwVjicnWQg" target="_blank" rel="noopener" data-goal="example-review">לדוגמה בפרק</a></li>
-        <li class="collab"><svg aria-hidden="true"><use href="#m-train"/></svg><b>יום אימון במטווח</b><a href="https://youtu.be/UQqseJcdAD0" target="_blank" rel="noopener" data-goal="example-range-day">לדוגמה בפרק</a></li>
-        <li class="collab"><svg aria-hidden="true"><use href="#c-camera"/></svg><b>תיעוד קורס</b><a href="https://youtu.be/6C5QuFkGoM8" target="_blank" rel="noopener" data-goal="example-course">לדוגמה בפרק</a></li>
-        <li class="collab"><svg aria-hidden="true"><use href="#c-cert"/></svg><b>ליווי חידוש רישיון</b></li>
-        <li class="collab"><svg aria-hidden="true"><use href="#c-series"/></svg><b>סדרת תוכן משותפת</b></li>
-        <li class="collab"><svg aria-hidden="true"><use href="#c-ongoing"/></svg><b>שיתוף פעולה מתמשך</b></li>
-        <li class="collab"><svg aria-hidden="true"><use href="#c-phone"/></svg><b>תוכן לערוצי המותג</b></li>
-      </ul>
-      <div class="mid-cta"><a class="btn btn-or" href="#contact" data-goal="mid-cta">לדבר על שיתוף פעולה</a></div>
-    </div>
-  </section>
-
-  <!-- ================= מספרים ================= -->
-  <section class="stats" id="stats" aria-labelledby="stats-h">
-    <div class="wrap">
-      <h2 id="stats-h" class="sr-only">במספרים</h2>
-      <div class="stats-grid">
-        <div class="stat"><div class="n"><span class="ltr" data-count="6366" data-sep="1">6,366</span></div><div class="lbl">עוקבים</div></div>
-        <div class="stat"><div class="n"><span class="ltr" data-count="460" data-suffix="K">460K</span></div><div class="lbl">צפיות בתוכן נשק</div></div>
-        <div class="stat"><div class="n"><span class="ltr" data-count="10" data-suffix="K">10K</span></div><div class="lbl">חציון צפיות לסרטון</div></div>
-        <div class="stat">
-          <div class="n"><svg class="check" viewBox="0 0 64 64" role="img" aria-label="מאומת"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 18-19"/></svg></div>
-          <div class="lbl">חשבון מאומת</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= תהליך ================= -->
-  <section class="process" id="process" aria-labelledby="process-h">
-    <div class="wrap">
-      <h2 id="process-h" class="sr-only">איך זה עובד</h2>
-      <ol class="steps" id="steps">
-        <li class="step"><span class="num" aria-hidden="true">1</span><b>מכירים</b></li>
-        <li class="step"><span class="num" aria-hidden="true">2</span><b>מתכננים יחד</b></li>
-        <li class="step"><span class="num" aria-hidden="true">3</span><b>יוצרים</b></li>
-        <li class="step"><span class="num" aria-hidden="true">4</span><b>לומדים מהתוצאות</b></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ================= יצירת קשר ================= -->
-  <section class="contact" id="contact" aria-labelledby="contact-h">
-    <div class="wrap">
-      <h2 id="contact-h">יש לכם משהו שיכול לעזור <span class="or">לאזרחים חמושים?</span></h2>
-      <p class="lead">אשמח לשמוע.</p>
+  <section class="sec series" id="series" aria-labelledby="series-h">
+    <header class="sh"><div class="h-wrap"><h2 id="series-h">הפרקים <span class="or">המלאים</span></h2><span class="tracer " aria-hidden="true"><svg class="gun"><use href="#gun"/></svg><span class="trace"></span><svg class="round"><use href="#round"/></svg></span></div></header>
+    <div class="viz">
+      <div class="viz-head"><span class="chip">יוטיוב</span></div>
+      <ol class="sched"><li><a class="sched-row" href="https://youtu.be/fy8zPM7Ds6I" target="_blank" rel="noopener" data-yt="fy8zPM7Ds6I" data-no="1" data-title="אזרח חמוש זו אחריות גדולה" aria-label="פרק 1: אזרח חמוש זו אחריות גדולה, 5:33 דקות, לצפייה">
+        <span class="sched-no" aria-hidden="true">1</span>
+        <span class="sched-thumb" aria-hidden="true"><img src="images/thumb-fy8zPM7Ds6I.webp" alt="" loading="lazy"><span class="play"><svg><use href="#play"/></svg></span></span>
+        <span class="sched-title" aria-hidden="true">אזרח חמוש זו אחריות גדולה</span>
+        <span class="sched-len" aria-hidden="true"><span class="bar"><span class="fill" style="width:83.0%"></span></span><span class="len"><bdi class="ltr">5:33</bdi> דקות</span></span>
+      </a></li><li><a class="sched-row" href="https://youtu.be/6C5QuFkGoM8" target="_blank" rel="noopener" data-yt="6C5QuFkGoM8" data-no="2" data-title="יסודות הירי באקדח: אחיזה, כיוון והדק" aria-label="פרק 2: יסודות הירי באקדח: אחיזה, כיוון והדק, 5:02 דקות, לצפייה">
+        <span class="sched-no" aria-hidden="true">2</span>
+        <span class="sched-thumb" aria-hidden="true"><img src="images/thumb-6C5QuFkGoM8.webp" alt="" loading="lazy"><span class="play"><svg><use href="#play"/></svg></span></span>
+        <span class="sched-title" aria-hidden="true">יסודות הירי באקדח: אחיזה, כיוון והדק</span>
+        <span class="sched-len" aria-hidden="true"><span class="bar"><span class="fill" style="width:75.3%"></span></span><span class="len"><bdi class="ltr">5:02</bdi> דקות</span></span>
+      </a></li><li><a class="sched-row" href="https://youtu.be/Y81A3HqVYDM" target="_blank" rel="noopener" data-yt="Y81A3HqVYDM" data-no="3" data-title="אבא, אקדח בן 42 ורישיון אחד לחדש" aria-label="פרק 3: אבא, אקדח בן 42 ורישיון אחד לחדש, 3:47 דקות, לצפייה">
+        <span class="sched-no" aria-hidden="true">3</span>
+        <span class="sched-thumb" aria-hidden="true"><img src="images/thumb-Y81A3HqVYDM.webp" alt="" loading="lazy"><span class="play"><svg><use href="#play"/></svg></span></span>
+        <span class="sched-title" aria-hidden="true">אבא, אקדח בן 42 ורישיון אחד לחדש</span>
+        <span class="sched-len" aria-hidden="true"><span class="bar"><span class="fill" style="width:56.6%"></span></span><span class="len"><bdi class="ltr">3:47</bdi> דקות</span></span>
+      </a></li><li><a class="sched-row" href="https://youtu.be/rlwVjicnWQg" target="_blank" rel="noopener" data-yt="rlwVjicnWQg" data-no="4" data-title="איזה גודל אקדח מתאים לך?" aria-label="פרק 4: איזה גודל אקדח מתאים לך?, 5:02 דקות, לצפייה">
+        <span class="sched-no" aria-hidden="true">4</span>
+        <span class="sched-thumb" aria-hidden="true"><img src="images/thumb-rlwVjicnWQg.webp" alt="" loading="lazy"><span class="play"><svg><use href="#play"/></svg></span></span>
+        <span class="sched-title" aria-hidden="true">איזה גודל אקדח מתאים לך?</span>
+        <span class="sched-len" aria-hidden="true"><span class="bar"><span class="fill" style="width:75.3%"></span></span><span class="len"><bdi class="ltr">5:02</bdi> דקות</span></span>
+      </a></li><li><a class="sched-row" href="https://youtu.be/UQqseJcdAD0" target="_blank" rel="noopener" data-yt="UQqseJcdAD0" data-no="5" data-title="אימון מציל חיים" aria-label="פרק 5: אימון מציל חיים, 6:41 דקות, לצפייה">
+        <span class="sched-no" aria-hidden="true">5</span>
+        <span class="sched-thumb" aria-hidden="true"><img src="images/thumb-UQqseJcdAD0.webp" alt="" loading="lazy"><span class="play"><svg><use href="#play"/></svg></span></span>
+        <span class="sched-title" aria-hidden="true">אימון מציל חיים</span>
+        <span class="sched-len" aria-hidden="true"><span class="bar"><span class="fill" style="width:100.0%"></span></span><span class="len"><bdi class="ltr">6:41</bdi> דקות</span></span>
+      </a></li></ol>
       <div class="btns">
-        <a class="btn btn-or" target="_blank" rel="noopener" href="https://wa.me/972522350088?text=%D7%94%D7%99%D7%99%20%D7%90%D7%9C%D7%95%D7%9F,%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%A4%D7%A2%D7%95%D7%9C%D7%94"><svg aria-hidden="true"><use href="#i-wa"/></svg>וואטסאפ</a>
-        <a class="btn btn-ghost" href="mailto:Desk@amalik.online"><svg aria-hidden="true"><use href="#i-mail"/></svg>מייל</a>
-        <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://instagram.com/alonmalik_"><svg aria-hidden="true"><use href="#i-ig"/></svg>אינסטגרם</a>
-        <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.youtube.com/@Alon_Malik"><svg aria-hidden="true"><use href="#i-yt"/></svg>יוטיוב</a>
+        <a class="btn btn-or" href="https://www.youtube.com/@armed_il?sub_confirmation=1" target="_blank" rel="noopener" data-goal="yt-subscribe">להרשמה לערוץ<span class="sr"> (נפתח בלשונית חדשה)</span></a>
+        <a class="btn btn-ghost" href="https://www.youtube.com/@armed_il/videos" target="_blank" rel="noopener" data-goal="yt-all">לכל הפרקים ביוטיוב<span class="sr"> (נפתח בלשונית חדשה)</span></a>
       </div>
     </div>
   </section>
-</main>
-
-<footer class="ftr">
-  <div class="wrap">
-    <div>
-      <a class="logo" href="#top" aria-label="אזרח חמוש, לראש העמוד">אזרח חמוש</a>
-      <p class="tagline">מאזרח עם נשק לאזרח מוכן</p>
+  <section class="sec hub" id="hub" aria-labelledby="hub-h">
+    <header class="sh"><div class="h-wrap"><h2 id="hub-h">כל התוכן, <span class="or">בכל</span> הרשתות</h2><span class="tracer " aria-hidden="true"><svg class="gun"><use href="#gun"/></svg><span class="trace"></span><svg class="round"><use href="#round"/></svg></span></div></header>
+    <div class="viz"><div class="viz-head"><span class="chip">רשתות</span></div><div class="hubmap">
+      <svg class="rings" viewBox="0 0 1000 560" aria-hidden="true"><circle cx="760" cy="280" r="200" class="ring-l"/><circle cx="760" cy="280" r="290" class="ring-l"/><circle cx="760" cy="280" r="380" class="ring-l dash"/><line class="wire" x1="760" y1="280" x2="533" y2="100"/><circle class="hit" cx="533" cy="100" r="9"/><line class="wire" x1="760" y1="280" x2="569" y2="220"/><circle class="hit" cx="569" cy="220" r="9"/><line class="wire" x1="760" y1="280" x2="569" y2="340"/><circle class="hit" cx="569" cy="340" r="9"/><line class="wire" x1="760" y1="280" x2="533" y2="460"/><circle class="hit" cx="533" cy="460" r="9"/></svg>
+      <div class="hub-center"><span class="h-wrap"><span class="logo-lg">אזרח חמוש</span><span class="tracer sm" aria-hidden="true"><svg class="gun"><use href="#gun"/></svg><span class="trace"></span><svg class="round"><use href="#round"/></svg></span></span></div>
+      <ul class="hub-chs"><li><a class="ch" href="https://www.youtube.com/@armed_il" target="_blank" rel="noopener" data-goal="hub-youtube" style="--x:53.3%;--y:17.86%"><span class="ch-name">יוטיוב</span><bdi class="ltr ch-handle">@armed_il</bdi><span class="ch-what">הפרקים המלאים של הסדרה</span><svg class="ch-go" aria-hidden="true"><use href="#larr"/></svg><span class="sr"> (נפתח בלשונית חדשה)</span></a></li><li><a class="ch" href="https://www.instagram.com/armed.israeli/" target="_blank" rel="noopener" data-goal="hub-instagram" style="--x:56.9%;--y:39.29%"><span class="ch-name">אינסטגרם</span><bdi class="ltr ch-handle">@armed.israeli</bdi><span class="ch-what">רילסים קצרים מהסדרה</span><svg class="ch-go" aria-hidden="true"><use href="#larr"/></svg><span class="sr"> (נפתח בלשונית חדשה)</span></a></li><li><a class="ch" href="https://www.facebook.com/profile.php?id=61596516705065" target="_blank" rel="noopener" data-goal="hub-facebook" style="--x:56.9%;--y:60.71%"><span class="ch-name">פייסבוק</span><span class="ch-what">פוסטים ורילסים מהסדרה</span><svg class="ch-go" aria-hidden="true"><use href="#larr"/></svg><span class="sr"> (נפתח בלשונית חדשה)</span></a></li><li><a class="ch" href="https://x.com/malikalon7" target="_blank" rel="noopener" data-goal="hub-x" style="--x:53.3%;--y:82.14%"><span class="ch-name">X</span><bdi class="ltr ch-handle">@malikalon7</bdi><span class="ch-what">סרטונים ושרשורים מהסדרה</span><svg class="ch-go" aria-hidden="true"><use href="#larr"/></svg><span class="sr"> (נפתח בלשונית חדשה)</span></a></li></ul>
+    </div></div>
+  </section>
+  <section class="sec videos" id="videos" aria-labelledby="videos-h">
+    <header class="sh"><div class="h-wrap"><h2 id="videos-h">התוכן שהקהל <span class="or">בוחר</span></h2><span class="tracer " aria-hidden="true"><svg class="gun"><use href="#gun"/></svg><span class="trace"></span><svg class="round"><use href="#round"/></svg></span></div></header>
+    <div class="viz">
+      <div class="viz-head"><span class="chip">אינסטגרם</span><p class="axis"><bdi class="ltr">@armed.israeli</bdi></p></div>
+      <ol class="vbars"><li><a class="vrow" href="https://www.instagram.com/reel/DgMobJhBjQ8/" target="_blank" rel="noopener" aria-label="ריל 1, 20.2K צפיות, לצפייה באינסטגרם, נפתח בלשונית חדשה">
+        <span class="vrank" aria-hidden="true">1</span>
+        <span class="vbar" aria-hidden="true"><span class="fill" style="width:100.0%"></span></span>
+        <span class="vnum" aria-hidden="true"><bdi class="ltr">20.2K</bdi> צפיות</span>
+        <span class="vgo" aria-hidden="true">לצפייה באינסטגרם <svg><use href="#larr"/></svg></span>
+      </a></li><li><a class="vrow" href="https://www.instagram.com/reel/DgmYRiPhhOA/" target="_blank" rel="noopener" aria-label="ריל 2, 4.5K צפיות, לצפייה באינסטגרם, נפתח בלשונית חדשה">
+        <span class="vrank" aria-hidden="true">2</span>
+        <span class="vbar" aria-hidden="true"><span class="fill" style="width:22.2%"></span></span>
+        <span class="vnum" aria-hidden="true"><bdi class="ltr">4.5K</bdi> צפיות</span>
+        <span class="vgo" aria-hidden="true">לצפייה באינסטגרם <svg><use href="#larr"/></svg></span>
+      </a></li><li><a class="vrow" href="https://www.instagram.com/reel/DgxHPp5B16N/" target="_blank" rel="noopener" aria-label="ריל 3, 4K צפיות, לצפייה באינסטגרם, נפתח בלשונית חדשה">
+        <span class="vrank" aria-hidden="true">3</span>
+        <span class="vbar" aria-hidden="true"><span class="fill" style="width:20.0%"></span></span>
+        <span class="vnum" aria-hidden="true"><bdi class="ltr">4K</bdi> צפיות</span>
+        <span class="vgo" aria-hidden="true">לצפייה באינסטגרם <svg><use href="#larr"/></svg></span>
+      </a></li><li><a class="vrow" href="https://www.instagram.com/reel/DgzJeByy1vl/" target="_blank" rel="noopener" aria-label="ריל 4, 3.9K צפיות, לצפייה באינסטגרם, נפתח בלשונית חדשה">
+        <span class="vrank" aria-hidden="true">4</span>
+        <span class="vbar" aria-hidden="true"><span class="fill" style="width:19.2%"></span></span>
+        <span class="vnum" aria-hidden="true"><bdi class="ltr">3.9K</bdi> צפיות</span>
+        <span class="vgo" aria-hidden="true">לצפייה באינסטגרם <svg><use href="#larr"/></svg></span>
+      </a></li></ol>
+      <div class="more"><span class="more-k">עוד מהסדרה</span><a class="btn btn-ghost" href="https://www.instagram.com/armed.israeli/" target="_blank" rel="noopener">לכל התוכן באינסטגרם<span class="sr"> (נפתח בלשונית חדשה)</span></a></div>
     </div>
-    <ul aria-label="רשתות">
-      <li><a href="https://www.youtube.com/@Alon_Malik" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg>יוטיוב</a></li>
-      <li><a href="https://instagram.com/alonmalik_" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>אינסטגרם</a></li>
-      <li><a href="https://x.com/malikalon7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-x"/></svg>X</a></li>
-      <li><a href="https://wa.me/972522350088" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>וואטסאפ</a></li>
-      <li><a href="mailto:Desk@amalik.online"><svg aria-hidden="true"><use href="#i-mail"/></svg>מייל</a></li>
-    </ul>
-    <p class="copy">© 2026 אלון מליק · אזרח חמוש</p>
+  </section>
+  <section class="sec values" id="values" aria-labelledby="values-h">
+    <div class="board">
+      <header class="sh"><div class="h-wrap"><h2 id="values-h"><span class="or">הערכים</span></h2><span class="tracer " aria-hidden="true"><svg class="gun"><use href="#gun"/></svg><span class="trace"></span><svg class="round"><use href="#round"/></svg></span></div></header>
+      <ol class="rules"><li><span class="rule-no" aria-hidden="true">1</span>בטיחות</li><li><span class="rule-no" aria-hidden="true">2</span>אחריות</li><li><span class="rule-no" aria-hidden="true">3</span>שקיפות</li></ol>
+      <p class="board-foot">כל תוכן בשיתוף פעולה מסומן בגילוי נאות</p>
+    </div>
+    <figure class="values-photo"><img src="images/values-photo.webp" alt="אלון בנתיב במטווח, עם מגני אוזניים" width="480" height="384" loading="lazy"></figure>
+  </section>
+  <div class="brand-area">
+  <section class="sec partners" id="partners" aria-labelledby="partners-h">
+    <header class="sh"><div class="h-wrap"><h2 id="partners-h"><span class="or">שותפות</span>,<br> לא פרסומת</h2><span class="tracer " aria-hidden="true"><svg class="gun"><use href="#gun"/></svg><span class="trace"></span><svg class="round"><use href="#round"/></svg></span></div><p class="lead">אני עובד עם מטווחים, מדריכים, חנויות ויצרני ציוד שיכולים לעזור לאזרחים חמושים להיות מוכנים יותר. אני ממליץ רק על מה שהייתי משתמש בו בעצמי.</p></header>
+    <div class="viz"><div class="viz-head"><span class="chip">למותגים</span></div><div class="yn">
+      <ul class="yn-col yn-yes" aria-label="מה אני מביא"><li><svg class="mk yes" aria-hidden="true"><use href="#check"/></svg><span>קהל שנושא נשק ביומיום</span></li><li><svg class="mk yes" aria-hidden="true"><use href="#check"/></svg><span>אמון שנבנה על שקיפות</span></li><li><svg class="mk yes" aria-hidden="true"><use href="#check"/></svg><span>תוכן שמלמד, לא רק מציג</span></li><li><svg class="mk yes" aria-hidden="true"><use href="#check"/></svg><span><bdi class="ltr num">10</bdi> שנות ניסיון בשיווק ואסטרטגיה</span></li></ul>
+      <div class="yn-col yn-no"><h3>מה אני לא עושה</h3><ul><li><svg class="mk no" aria-hidden="true"><use href="#cross"/></svg><span>לא ממליץ על מה שלא ניסיתי</span></li><li><svg class="mk no" aria-hidden="true"><use href="#cross"/></svg><span>לא מקדם שום דבר שאני לא מאמין בו</span></li></ul></div>
+    </div></div>
+  </section>
+  <section class="sec collabs" id="collabs" aria-labelledby="collabs-h">
+    <header class="sh"><div class="h-wrap"><h2 id="collabs-h">דרכים לעבוד <span class="or">יחד</span></h2><span class="tracer " aria-hidden="true"><svg class="gun"><use href="#gun"/></svg><span class="trace"></span><svg class="round"><use href="#round"/></svg></span></div></header>
+    <div class="viz">
+      <ul class="tiles"><li class="tile"><a class="tile-link" href="https://youtu.be/rlwVjicnWQg" target="_blank" rel="noopener" data-yt="rlwVjicnWQg" data-no="4" data-title="איזה גודל אקדח מתאים לך?" data-goal="example-review" aria-label="סקירת ציוד: לדוגמה בפרק 4, איזה גודל אקדח מתאים לך?, לצפייה"><span class="tile-thumb" aria-hidden="true"><img src="images/thumb-rlwVjicnWQg.webp" alt="" loading="lazy"><span class="tile-no">4</span></span><span class="tile-t" aria-hidden="true">סקירת ציוד</span><span class="tile-go" aria-hidden="true">לדוגמה בפרק <svg><use href="#larr"/></svg></span></a></li><li class="tile"><a class="tile-link" href="https://youtu.be/UQqseJcdAD0" target="_blank" rel="noopener" data-yt="UQqseJcdAD0" data-no="5" data-title="אימון מציל חיים" data-goal="example-range-day" aria-label="יום אימון במטווח: לדוגמה בפרק 5, אימון מציל חיים, לצפייה"><span class="tile-thumb" aria-hidden="true"><img src="images/thumb-UQqseJcdAD0.webp" alt="" loading="lazy"><span class="tile-no">5</span></span><span class="tile-t" aria-hidden="true">יום אימון במטווח</span><span class="tile-go" aria-hidden="true">לדוגמה בפרק <svg><use href="#larr"/></svg></span></a></li><li class="tile"><a class="tile-link" href="https://youtu.be/6C5QuFkGoM8" target="_blank" rel="noopener" data-yt="6C5QuFkGoM8" data-no="2" data-title="יסודות הירי באקדח: אחיזה, כיוון והדק" data-goal="example-course" aria-label="תיעוד קורס: לדוגמה בפרק 2, יסודות הירי באקדח: אחיזה, כיוון והדק, לצפייה"><span class="tile-thumb" aria-hidden="true"><img src="images/thumb-6C5QuFkGoM8.webp" alt="" loading="lazy"><span class="tile-no">2</span></span><span class="tile-t" aria-hidden="true">תיעוד קורס</span><span class="tile-go" aria-hidden="true">לדוגמה בפרק <svg><use href="#larr"/></svg></span></a></li></ul>
+      <ul class="more-ways"><li>ליווי חידוש רישיון</li><li>סדרת תוכן משותפת</li><li>שיתוף פעולה מתמשך</li><li>תוכן לערוצי המותג</li></ul>
+      <a class="btn btn-or" href="#contact" data-goal="mid-cta">לדבר על שיתוף פעולה</a>
+    </div>
+  </section>
+  <section class="sec stats" id="stats" aria-labelledby="stats-h">
+    <header class="sh"><div class="h-wrap"><h2 id="stats-h"><span class="or">במספרים</span></h2><span class="tracer " aria-hidden="true"><svg class="gun"><use href="#gun"/></svg><span class="trace"></span><svg class="round"><use href="#round"/></svg></span></div></header>
+    <div class="viz">
+      <ul class="score">
+        <li><bdi class="ltr n">6,366</bdi><span>עוקבים</span></li>
+        <li class="sl" aria-hidden="true">/</li>
+        <li><bdi class="ltr n">460K</bdi><span>צפיות בתוכן נשק</span></li>
+        <li class="sl sl-mid" aria-hidden="true">/</li>
+        <li><bdi class="ltr n">10K</bdi><span>חציון צפיות לסרטון</span></li>
+        <li class="sl" aria-hidden="true">/</li>
+        <li><svg class="n vmark" aria-hidden="true"><use href="#check"/></svg><span>חשבון מאומת</span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="sec process" id="process" aria-labelledby="process-h">
+    <header class="sh"><div class="h-wrap"><h2 id="process-h">איך זה <span class="or">עובד</span></h2><span class="tracer " aria-hidden="true"><svg class="gun"><use href="#gun"/></svg><span class="trace"></span><svg class="round"><use href="#round"/></svg></span></div></header>
+    <div class="viz lane-viz"><svg class="lane3d" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path class="lane-floor" d="M1000 20 L60 120 L60 180 L1000 280 Z"/><path class="lane-edge" d="M1000 20 L60 120 M1000 280 L60 180"/><line class="dist" x1="880" y1="33" x2="880" y2="267"/><line class="dist" x1="640" y1="58" x2="640" y2="242"/><line class="dist" x1="400" y1="84" x2="400" y2="216"/><line class="dist" x1="170" y1="108" x2="170" y2="192"/></svg><ol class="flow flow-4"><li class="node"><span class="step" aria-hidden="true">1</span><h3>מכירים</h3><span class="link" aria-hidden="true"></span></li><li class="node"><span class="step" aria-hidden="true">2</span><h3>מתכננים יחד</h3><span class="link" aria-hidden="true"></span></li><li class="node center"><span class="step" aria-hidden="true">3</span><h3>יוצרים</h3><span class="link" aria-hidden="true"></span></li><li class="node"><span class="step" aria-hidden="true">4</span><h3>לומדים מהתוצאות</h3></li></ol></div>
+  </section>
+  <section class="sec contact" id="contact" aria-labelledby="contact-h">
+    <div class="plate">
+      <img class="cutout" src="images/contact-cutout.webp" alt="" width="404" height="720" loading="lazy">
+      <header class="sh"><div class="h-wrap"><h2 id="contact-h">יש לכם משהו שיכול לעזור לאזרחים <span class="or">חמושים</span>?</h2><span class="tracer " aria-hidden="true"><svg class="gun"><use href="#gun"/></svg><span class="trace"></span><svg class="round"><use href="#round"/></svg></span></div><p class="lead">אשמח לשמוע</p></header>
+      <div class="c-btns">
+        <a class="btn btn-or btn-lg" href="https://wa.me/972522350088?text=%D7%94%D7%99%D7%99%20%D7%90%D7%9C%D7%95%D7%9F,%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%A4%D7%A2%D7%95%D7%9C%D7%94" target="_blank" rel="noopener">וואטסאפ<span class="sr"> (נפתח בלשונית חדשה)</span></a>
+        <a class="btn btn-ghost" href="mailto:Desk@amalik.online">מייל</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/armed.israeli/" target="_blank" rel="noopener">אינסטגרם<span class="sr"> (נפתח בלשונית חדשה)</span></a>
+        <a class="btn btn-ghost" href="https://www.youtube.com/@armed_il" target="_blank" rel="noopener">יוטיוב<span class="sr"> (נפתח בלשונית חדשה)</span></a>
+      </div>
+    </div>
+  </section>
   </div>
-</footer>
-
-<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="וואטסאפ" href="https://wa.me/972522350088?text=%D7%94%D7%99%D7%99%20%D7%90%D7%9C%D7%95%D7%9F,%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%A4%D7%A2%D7%95%D7%9C%D7%94"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
-
+</main>
+<footer class="ftr">
+    <div class="h-wrap"><p class="ftr-tag">מאזרח עם נשק<br> לאזרח <span class="or">מוכן</span></p><span class="tracer " aria-hidden="true"><svg class="gun"><use href="#gun"/></svg><span class="trace"></span><svg class="round"><use href="#round"/></svg></span></div>
+    <div class="ftr-row">
+      <a class="logo" href="#main" aria-label="אזרח חמוש, לראש העמוד"><span>אזרח חמוש</span><span class="tracer sm" aria-hidden="true"><svg class="gun"><use href="#gun"/></svg><span class="trace"></span><svg class="round"><use href="#round"/></svg></span></a>
+      <ul class="ftr-links" aria-label="רשתות">
+        <li><a href="https://www.youtube.com/@armed_il" target="_blank" rel="noopener">יוטיוב<span class="sr"> (נפתח בלשונית חדשה)</span></a></li>
+        <li><a href="https://www.instagram.com/armed.israeli/" target="_blank" rel="noopener">אינסטגרם<span class="sr"> (נפתח בלשונית חדשה)</span></a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61596516705065" target="_blank" rel="noopener">פייסבוק<span class="sr"> (נפתח בלשונית חדשה)</span></a></li>
+        <li><a href="https://x.com/malikalon7" target="_blank" rel="noopener">X<span class="sr"> (נפתח בלשונית חדשה)</span></a></li>
+        <li><a href="https://wa.me/972522350088" target="_blank" rel="noopener">וואטסאפ<span class="sr"> (נפתח בלשונית חדשה)</span></a></li>
+        <li><a href="mailto:Desk@amalik.online">מייל</a></li>
+      </ul>
+      <p class="copy">© <bdi class="ltr">2026</bdi> אלון מליק · אזרח חמוש</p>
+    </div>
+    <a class="fab" id="fab" href="https://wa.me/972522350088?text=%D7%94%D7%99%D7%99%20%D7%90%D7%9C%D7%95%D7%9F,%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%A4%D7%A2%D7%95%D7%9C%D7%94" target="_blank" rel="noopener" aria-label="וואטסאפ, נפתח בלשונית חדשה"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+  </footer>
+<dialog class="player" id="player" aria-labelledby="player-t">
+  <div class="player-bar"><span class="player-no" aria-hidden="true"></span><h2 class="player-t" id="player-t"></h2><button class="player-x" type="button">סגירה<svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <div class="player-frame"></div>
+  <a class="player-yt" href="https://www.youtube.com/@armed_il" target="_blank" rel="noopener">לצפייה ביוטיוב <svg aria-hidden="true"><use href="#larr"/></svg><span class="sr"> (נפתח בלשונית חדשה)</span></a>
+</dialog>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
 <script>
 // סטטיסטיקה בלי עוגיות (GoatCounter) + ספירת לחיצות: וואטסאפ, מייל, אינסטגרם, יוטיוב וכל כפתור עם data-goal.
 (function(){
@@ -697,6 +746,7 @@
     if (h.indexOf('instagram.com') > -1) return 'instagram';
     if (h.indexOf('youtube.com') > -1 || h.indexOf('youtu.be') > -1) return 'youtube';
     if (h.indexOf('x.com') > -1) return 'x';
+    if (h.indexOf('facebook.com') > -1) return 'facebook';
     return '';
   }
   window.__count = function(path, title){
@@ -714,147 +764,111 @@
     window.__count('click/' + k, k + ' · ' + area);
   }, true);
 })();
-
-// יוטיוב: הנגן נטען רק בלחיצה, מהכתובת שלא שומרת עוגיות עד הצפייה.
+</script>
+<script>
 (function(){
-  document.querySelectorAll('.ep-play[data-yt]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      var id = a.getAttribute('data-yt'), box = a.parentNode;
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-      f.title = a.getAttribute('data-title') || 'פרק ביוטיוב';
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      box.innerHTML = '';
-      box.appendChild(f);
-      if (window.__count) window.__count('play/' + id, 'נגן · ' + f.title);
-    });
-  });
-})();
-
-// אינסטגרם: הסקריפט נטען רק כשמתקרבים לסקשן, או בלחיצה על "עוד מהסדרה".
-(function(){
-  var loaded = false;
-  function loadIG(){
-    if (loaded) return; loaded = true;
-    var s = document.createElement('script');
-    s.async = true; s.src = 'https://www.instagram.com/embed.js';
-    s.onerror = function(){ window.__igFail = true; };
-    s.onload = function(){ if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process(); };
-    document.body.appendChild(s);
-    watch([].slice.call(document.querySelectorAll('.reel-frame')));
+  var doc=document, root=doc.documentElement;
+  // header hairline once the page scrolls
+  var hdr=doc.querySelector(".hdr");
+  function stuck(){ hdr.classList.toggle("stuck", window.scrollY>8); }
+  window.addEventListener("scroll", stuck, {passive:true}); stuck();
+  // mobile menu: a plain disclosure
+  var btn=doc.querySelector(".menu-btn"), nav=doc.getElementById("site-nav");
+  function menu(open){ hdr.classList.toggle("is-open",open); btn.setAttribute("aria-expanded",open?"true":"false"); }
+  if(btn&&nav){
+    btn.addEventListener("click",function(){ menu(btn.getAttribute("aria-expanded")!=="true"); });
+    nav.addEventListener("click",function(e){ if(e.target.closest("a")) menu(false); });
+    hdr.addEventListener("focusout",function(e){ if(e.relatedTarget&&!hdr.contains(e.relatedTarget)) menu(false); });
+    doc.addEventListener("keydown",function(e){ if(e.key==="Escape"&&btn.getAttribute("aria-expanded")==="true"){ menu(false); btn.focus(); } });
+    doc.addEventListener("click",function(e){ if(!hdr.contains(e.target)) menu(false); });
   }
-  window.__loadIG = loadIG;
-  function watch(frames){
-    var start = Date.now();
-    function fail(f){ f.classList.add('failed'); var e = f.querySelector('.instagram-media'); if (e) e.parentNode.removeChild(e); }
-    function check(){
-      var pending = false;
-      frames.forEach(function(f){
-        if (f.classList.contains('ok') || f.classList.contains('failed')) return;
-        if (f.querySelector('iframe.instagram-media-rendered')){ f.classList.add('ok'); return; }
-        if (window.__igFail || Date.now() - start > 12000){ fail(f); return; }
-        pending = true;
+  // which section is on screen: marked in the nav
+  if(window.IntersectionObserver&&nav){
+    var links={}; nav.querySelectorAll("a[href^='#']").forEach(function(a){ links[a.getAttribute("href").slice(1)]=a; });
+    var groups={series:"series",hub:"hub",videos:"hub",partners:"partners",collabs:"partners",stats:"partners",process:"partners",contact:"contact"};
+    var spy=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(!e.isIntersecting) return;
+        var id=groups[e.target.id]; Object.keys(links).forEach(function(k){ if(k===id) links[k].setAttribute("aria-current","location"); else links[k].removeAttribute("aria-current"); });
       });
-      if (pending) setTimeout(check, 500);
-    }
-    check();
+    },{rootMargin:"-45% 0px -50% 0px"});
+    doc.querySelectorAll("main section").forEach(function(s){ spy.observe(s); });
   }
-  window.__igWatch = watch;
-  var sec = document.getElementById('videos');
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(en){ if (en[0].isIntersecting){ loadIG(); io.disconnect(); } }, {rootMargin:'900px 0px'});
-    io.observe(sec);
-  } else { loadIG(); }
-})();
+  // the floating WhatsApp steps aside where the contact plate already offers the same thing
+  var fab=doc.getElementById("fab"), contact=doc.getElementById("contact");
+  if(fab&&contact&&window.IntersectionObserver){
+    new IntersectionObserver(function(es){ fab.classList.toggle("is-away", es[0].isIntersecting); },{rootMargin:"0px 0px -20% 0px"}).observe(contact);
+  }
+  // episodes play in place; the iframe is only created on a click and removed on close
+  var dlg=doc.getElementById("player");
+  if(dlg&&dlg.showModal){
+    var frame=dlg.querySelector(".player-frame"), ttl=dlg.querySelector(".player-t"), no=dlg.querySelector(".player-no"), yt=dlg.querySelector(".player-yt");
+    doc.addEventListener("click",function(e){
+      var a=e.target.closest&&e.target.closest("a[data-yt]"); if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+      e.preventDefault();
+      var id=a.getAttribute("data-yt"), f=doc.createElement("iframe");
+      ttl.textContent=a.getAttribute("data-title")||""; no.textContent=a.getAttribute("data-no")||""; yt.href="https://youtu.be/"+id;
+      f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0"; f.title=a.getAttribute("data-title")||"פרק ביוטיוב";
+      f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen=true;
+      frame.textContent=""; frame.appendChild(f); dlg.showModal();
+      if(window.__count) window.__count("play/"+id, "נגן · "+f.title);
+    });
+    dlg.querySelector(".player-x").addEventListener("click",function(){ dlg.close(); });
+    dlg.addEventListener("click",function(e){ if(e.target===dlg) dlg.close(); });
+    dlg.addEventListener("close",function(){ frame.textContent=""; });
+  }
 
-// "עוד מהסדרה": שמונה רילסים של #אזרחמוש, נבנים רק בלחיצה.
-(function(){
-  var SERIES = ['DZnOiCMoACy','DZMOxagoq1e','DYHspPro3M9','DXmFF8iiKY-','DW-1McdiBSa','DWGKESCCDbZ','DV0LWYsiH1t','DVgqybNCPdz'];
-  var btn = document.getElementById('reels-toggle');
-  var box = document.getElementById('reels-more');
-  if (!btn || !box) return;
-  var built = false;
-  function card(id){
-    var url = 'https://www.instagram.com/reel/' + id + '/';
-    return '<article class="reel">' +
-      '<a class="reel-handle" target="_blank" rel="noopener" href="https://instagram.com/alonmalik_" aria-label="אינסטגרם @alonmalik_"><svg aria-hidden="true"><use href="#i-ig"/></svg><span class="ltr">@alonmalik_</span></a>' +
-      '<div class="reel-frame">' +
-        '<blockquote class="instagram-media" data-instgrm-permalink="' + url + '" data-instgrm-version="14"></blockquote>' +
-        '<div class="reel-fallback"><span class="pb" aria-hidden="true"><svg><use href="#i-play"/></svg></span>' +
-        '<a class="btn btn-or" target="_blank" rel="noopener" href="' + url + '"><svg aria-hidden="true"><use href="#i-ig"/></svg>לצפייה באינסטגרם</a></div>' +
-      '</div>' +
-      '<div class="reel-views"><span>#אזרחמוש</span></div>' +
-    '</article>';
-  }
-  btn.addEventListener('click', function(){
-    var open = btn.getAttribute('aria-expanded') === 'true';
-    if (open){
-      box.hidden = true;
-      btn.setAttribute('aria-expanded', 'false');
-      btn.querySelector('span').textContent = 'עוד מהסדרה';
-      return;
+  if(!window.gsap || /[?&]still\b/.test(location.search)) return;
+  var hasST=!!window.ScrollTrigger; if(hasST) gsap.registerPlugin(ScrollTrigger);
+  var mm=gsap.matchMedia();
+  mm.add({motion:"(prefers-reduced-motion: no-preference)",mobile:"(max-width: 760px)"},function(ctx){
+    if(!ctx.conditions.motion) return;
+    var out="power3.out", ax=ctx.conditions.mobile?"scaleY":"scaleX";
+    function grow(v){var a={};a[ax]=v;return a;}
+    // ---- hero: lanes switch on like range lights, the line draws, the tracer fires once
+    var tl=gsap.timeline({defaults:{ease:out}});
+    gsap.utils.toArray(".lanes .ov").forEach(function(ov,i){
+      tl.fromTo(ov,{opacity:.92},{keyframes:[{opacity:.55,duration:.06,ease:"none"},{opacity:.85,duration:.05,ease:"none"},{opacity:.4,duration:.16,ease:out}],clearProps:"opacity"},.28*Math.pow(i/4,2));
+    });
+    tl.fromTo(".hero .line",{scaleX:0},{scaleX:1,duration:.5},.2)
+      .fromTo(".hero-h .trace",{scaleX:0},{scaleX:1,duration:.38,ease:"expo.out"},.45)
+      .fromTo(".hero-h .round",{x:10},{x:0,duration:.2},"<0.16");
+    if(!hasST) return;
+    // ---- below the fold: each graphic builds once as it enters
+    function once(trigger, build){
+      var el=doc.querySelector(trigger); if(!el) return;
+      var t=gsap.timeline({paused:true,defaults:{ease:out}}); build(t,el);
+      ScrollTrigger.create({trigger:el,start:"top 82%",once:true,onEnter:function(){t.play();}});
     }
-    if (window.__loadIG) window.__loadIG();
-    if (!built){
-      box.innerHTML = SERIES.map(card).join('');
-      built = true;
-      if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
-      if (window.__igWatch) window.__igWatch([].slice.call(box.querySelectorAll('.reel-frame')));
-    }
-    box.hidden = false;
-    btn.setAttribute('aria-expanded', 'true');
-    btn.querySelector('span').textContent = 'הסתר';
+    // every section heading: the tracer fires under it
+    gsap.utils.toArray(".sec .sh .trace").forEach(function(tr){
+      var t=gsap.fromTo(tr,{scaleX:0},{scaleX:1,duration:.38,ease:"expo.out",paused:true});
+      ScrollTrigger.create({trigger:tr,start:"top 88%",once:true,onEnter:function(){t.play();}});
+    });
+    once(".about-viz",function(t,el){
+      t.fromTo(el.querySelectorAll(".rd"),{opacity:.14},{opacity:1,duration:.05,ease:"none",stagger:.014})
+       .fromTo(el.querySelector(".mag-num"),{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.4},0);
+    });
+    [".flow-3",".flow-4"].forEach(function(sel){
+      once(sel,function(t,el){
+        t.fromTo(el.querySelectorAll(".link"),grow(0),Object.assign(grow(1),{duration:.3,stagger:.14}),0);
+      });
+    });
+    once(".sched",function(t,el){
+      t.fromTo(el.querySelectorAll(".fill"),{scaleX:0},{scaleX:1,duration:.6,stagger:.06});
+    });
+    once(".hubmap",function(t,el){
+      el.querySelectorAll(".wire").forEach(function(w,i){
+        var L=w.getTotalLength(); gsap.set(w,{strokeDasharray:L});
+        t.fromTo(w,{strokeDashoffset:L},{strokeDashoffset:0,duration:.45,ease:"power2.out"},i*.1);
+      });
+    });
+    once(".vbars",function(t,el){
+      t.fromTo(el.querySelectorAll(".fill"),{scaleX:0},{scaleX:1,duration:.7,stagger:.08});
+    });
+    doc.fonts && doc.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
   });
 })();
 
-// כותרת עליונה, ספירה במספרים, מילוי התהליך, והסתרת הכפתור הצף ליד יצירת קשר.
-(function(){
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hdr = document.getElementById('hdr'), fab = document.getElementById('fab');
-  var steps = document.getElementById('steps'), stepEls = steps.querySelectorAll('.step');
-  var contact = document.getElementById('contact');
-  var ticking = false;
-  function update(){
-    ticking = false;
-    var vh = window.innerHeight;
-    hdr.classList.toggle('solid', window.scrollY > 40);
-    var r = steps.getBoundingClientRect();
-    var p = reduce ? 1 : Math.max(0, Math.min(1, (vh * .9 - r.top) / (vh * .5)));
-    steps.style.setProperty('--p', p);
-    stepEls.forEach(function(s, i){ s.classList.toggle('on', p >= i / (stepEls.length - 1) - .001); });
-    var c = contact.getBoundingClientRect();
-    fab.classList.toggle('hide', c.top < vh * .8 && c.bottom > 0);
-  }
-  function onScroll(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  window.addEventListener('resize', onScroll);
-  update();
-
-  if (!('IntersectionObserver' in window) || reduce) return;
-  function fmt(n, sep){ return sep ? n.toLocaleString('en-US') : String(n); }
-  function count(el){
-    var target = +el.dataset.count, sep = el.dataset.sep, suf = el.dataset.suffix || '';
-    var t0 = null, dur = 1600;
-    function tick(t){
-      if (!t0) t0 = t;
-      var q = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - q, 4);
-      el.textContent = fmt(Math.round(target * e), sep) + suf;
-      if (q < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-  var counters = document.querySelectorAll('[data-count]');
-  counters.forEach(function(el){ el.textContent = '0' + (el.dataset.suffix || ''); });
-  var io = new IntersectionObserver(function(en){
-    if (!en[0].isIntersecting) return;
-    counters.forEach(count);
-    io.disconnect();
-  }, {threshold:.4});
-  io.observe(document.getElementById('stats'));
-})();
 </script>
 </body>
 </html>
